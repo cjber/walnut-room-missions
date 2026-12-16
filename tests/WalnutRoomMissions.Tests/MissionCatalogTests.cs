@@ -21,7 +21,40 @@ public class MissionCatalogTests
             File.ReadAllText(Path.Combine(RepoRoot(), "WalnutRoomMissions", "i18n", "default.json")))!;
 
     [Fact]
-    public void AddsSeveralMissions() => Assert.True(MissionCatalog.All.Count >= 6);
+    public void ShipsTheEightDocumentedMissions()
+    {
+        var expected = new (string Key, string Name, string Duration, int Gems, string ItemId, int Amount, (string Type, int Count)[] Objectives)[]
+        {
+            ("VolcanicPurge", "Volcanic Purge", "Week", 30, "74", 1, new[] { ("Slay", 150) }),
+            ("IridiumHarvest", "Iridium Harvest", "Week", 30, "918", 20, new[] { ("Ship", 300) }),
+            ("TropicalAngler", "Tropical Angler", "Week", 25, "GoldenMysteryBox", 2, new[] { ("Fish", 30) }),
+            ("ArtisanEmpire", "Artisan Empire", "Week", 40, "337", 10, new[] { ("Ship", 250000) }),
+            ("FossilDig", "Bones and Embers", "TwoWeeks", 35, "TreasureTotem", 3, new[] { ("Donate", 100), ("Donate", 50) }),
+            ("DeepDive", "Deep Dive", "Week", 50, "74", 2, new[] { ("ReachMineFloor", 200) }),
+            ("DiamondRush", "Diamond Rush", "Week", 25, "74", 1, new[] { ("Collect", 15) }),
+            ("IslandFeast", "Island Feast", "Week", 20, "GoldenAnimalCracker", 1, new[] { ("Ship", 100) }),
+        };
+
+        Assert.Equal(expected.Length, MissionCatalog.All.Count);
+        Dictionary<string, string> translations = Translations();
+        for (int i = 0; i < expected.Length; i++)
+        {
+            var want = expected[i];
+            MissionDef mission = MissionCatalog.All[i];
+            Assert.Equal(want.Key, mission.Key);
+            Assert.Equal(want.Name, translations[mission.NameKey]);
+            Assert.Equal(want.Duration, mission.Duration);
+            Assert.Equal(want.Gems, mission.Gems);
+            Assert.Equal(want.ItemId, mission.Item.ItemId);
+            Assert.Equal(want.Amount, mission.Item.Amount);
+            Assert.Equal(want.Objectives.Length, mission.Objectives.Count);
+            for (int j = 0; j < want.Objectives.Length; j++)
+            {
+                Assert.Equal(want.Objectives[j].Type, mission.Objectives[j].Type);
+                Assert.Equal(want.Objectives[j].Count, mission.Objectives[j].RequiredCount);
+            }
+        }
+    }
 
     [Fact]
     public void MissionKeysAreUniqueAndPrefixed()

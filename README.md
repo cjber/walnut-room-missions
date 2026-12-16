@@ -1,32 +1,31 @@
 # Walnut Room Missions
 
 [![CI](https://github.com/cjber/walnut-room-missions/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/walnut-room-missions/actions/workflows/ci.yml)
+[![Release](https://github.com/cjber/walnut-room-missions/actions/workflows/release.yml/badge.svg)](https://github.com/cjber/walnut-room-missions/releases)
 
-A Stardew Valley SMAPI mod that gives Mr. Qi's Walnut Room more to do: eight new missions on his special orders board, bigger Qi Gem rewards for every Walnut Room mission, and high-value loot in his Qi Gem shop.
+Walnut Room Missions adds eight new Mr. Qi missions, higher Qi Gem rewards and high-value shop loot to the Walnut Room on Ginger Island. Install it with SMAPI and visit Qi's special orders board.
 
-![Qi's special orders board offering the Volcanic Purge and Artisan Empire missions](docs/screenshots/qi-board.png)
+![Qi's special orders board in the Walnut Room showing the Volcanic Purge and Artisan Empire missions](docs/screenshots/qi-board.png)
 
-*Qi's board in the Walnut Room in a real game session, showing two of the new missions with their boosted Qi Gem rewards. The board was set to these two missions for the capture; in normal play it rolls two Qi missions each week.*
+*Qi's board in the Walnut Room during a real game session, showing two of the new missions with boosted Qi Gem rewards. The board was set to these two missions for the capture; in normal play it rolls two Qi missions each week.*
 
-![Qi's Walnut Room shop listing Golden Mystery Box, Treasure Totem, Iridium Sprinkler and Radioactive Bar for Qi Gems](docs/screenshots/qi-shop.png)
+## Install
 
-*The end of Qi's Walnut Room shop in the same session, with the added loot priced in Qi Gems.*
-
-## Prerequisites
+Requires:
 
 - Stardew Valley 1.6.15
 - [SMAPI](https://smapi.io) 4.5.2 or later
 - Access to the Walnut Room on Ginger Island (100 Golden Walnuts found)
 
-## Install
-
-1. Download the zip from the releases page, or build it (below).
+1. Download the zip from the releases page, or build it (see Development below).
 2. Unzip it into `Stardew Valley/Mods`, so you have `Mods/WalnutRoomMissions/manifest.json`.
 3. Launch the game through SMAPI.
 
-## Usage
+After launch, take the ferry to Ginger Island and open Qi's special orders board in the Walnut Room. The board rolls two Qi missions each week, and the new ones can appear in that rotation.
 
-Visit the special orders board in the Walnut Room. The new missions join Qi's vanilla challenges in the weekly rotation, so the board can now offer any of these:
+## What it adds
+
+The new missions join Qi's vanilla challenges, so the board can offer any of these:
 
 | Mission | Goal | Base reward |
 | --- | --- | --- |
@@ -52,6 +51,10 @@ Qi's Walnut Room shop also sells:
 | Iridium Sprinkler | 6 Qi Gems |
 | Radioactive Bar | 5 Qi Gems |
 
+![Qi's Walnut Room shop listing Golden Mystery Box, Treasure Totem, Iridium Sprinkler and Radioactive Bar for Qi Gems](docs/screenshots/qi-shop.png)
+
+*The end of Qi's Walnut Room shop in the same session, with the added loot priced in Qi Gems.*
+
 Run `walnut_missions` in the SMAPI console to list the missions with their current rewards and what is on Qi's board right now.
 
 ## Config
@@ -65,25 +68,31 @@ Run `walnut_missions` in the SMAPI console to list the missions with their curre
 | `ItemRewards` | `true` | Give the item reward on top of Qi Gems for the new missions. |
 | `AddShopLoot` | `true` | Add the extra loot to Qi's Walnut Room shop. |
 
-Reward changes apply to missions the board offers after a restart; a mission already on the board or accepted keeps its reward.
+Reward changes apply to new missions the board offers; a mission already on the board or accepted keeps the reward it was offered with.
 
-## How it works
+## Compatibility
 
-The missions are regular `Qi` special orders added to `Data/SpecialOrders`, built from the game's own objective types (slay, ship, fish, donate, reach floor, collect), so progress tracking, the quest log and multiplayer sync are the game's. Rewards use the game's Qi Gem and object rewards. The shop loot is added to the `QiGemShop` entry in `Data/Shops`. Mission text is translatable through `i18n/default.json`.
+- Works in single player and multiplayer. In multiplayer, install it on the host and every player in the session. It uses the game's special order system and has no custom network code.
+- The mod changes game data when it loads and adds no world objects. Removing it leaves your saves loadable.
+- Other mods that add Qi missions or change Qi's shop can be installed alongside it; a mod that replaces the same board or shop entries may conflict.
 
-## Build and test
+## Development
 
-Needs the .NET 8 SDK; building the mod also needs a local game install (set `GamePath` in the csproj).
+Needs the .NET 6 SDK for the mod and the .NET 8 SDK for the tests. Building the mod also needs a local Stardew Valley install; the build finds a Steam or GOG install automatically, or set `GAME_PATH`.
 
 ```bash
 scripts/gate.sh                  # tests, mod build, dist/walnut-room-missions.zip
 SKIP_MOD_BUILD=1 scripts/gate.sh # tests only, no game needed
 ```
 
+The missions are regular `Qi` special orders added to `Data/SpecialOrders`, built from the game's objective types (slay, ship, fish, donate, reach floor, collect). Rewards use the game's Qi Gem and object rewards. Shop loot is added to the `QiGemShop` entry in `Data/Shops`. Mission text lives in `WalnutRoomMissions/i18n/default.json`.
+
+See [THIRD_PARTY.md](THIRD_PARTY.md) for credits and licences.
+
 ## Contributing
 
 See [CONTRIBUTING](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md) and [SECURITY](https://github.com/cjber/.github/blob/main/SECURITY.md).
 
-## License
+## Licence
 
 [MIT](LICENSE)

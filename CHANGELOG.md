@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Tropical Angler's board text uses British spelling.
+- Raised the minimum SMAPI version to 4.5.2.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

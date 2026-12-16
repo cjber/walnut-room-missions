@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using WalnutRoomMissions;
 using Xunit;
@@ -49,5 +50,25 @@ public class RewardRulesTests
         Assert.All(ShopLoot.All, o => Assert.StartsWith("(", o.ItemId));
         Assert.All(ShopLoot.All, o => Assert.True(o.GemCost > 0));
         Assert.All(ShopLoot.All, o => Assert.StartsWith("cjber.WalnutRoomMissions_", o.EntryId));
+    }
+
+    [Fact]
+    public void ShopOffersMatchTheDocumentedPrices()
+    {
+        var expected = new Dictionary<string, int>
+        {
+            ["(O)74"] = 40,
+            ["(O)GoldenAnimalCracker"] = 30,
+            ["(O)GoldenMysteryBox"] = 10,
+            ["(O)TreasureTotem"] = 8,
+            ["(O)645"] = 6,
+            ["(O)910"] = 5,
+        };
+
+        Assert.Equal("QiGemShop", ShopLoot.ShopId);
+        Assert.Equal("(O)858", ShopLoot.QiGemItemId);
+        Assert.Equal(expected.Count, ShopLoot.All.Count);
+        foreach (ShopOffer offer in ShopLoot.All)
+            Assert.Equal(expected[offer.ItemId], offer.GemCost);
     }
 }

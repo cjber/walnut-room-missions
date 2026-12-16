@@ -5,6 +5,6 @@
   "Description": "Adds new Mr. Qi missions to the Walnut Room board, raises their Qi Gem rewards and adds high-value loot to Qi's shop.",
   "UniqueID": "cjber.WalnutRoomMissions",
   "EntryDll": "WalnutRoomMissions.dll",
-  "MinimumApiVersion": "4.0.0",
+  "MinimumApiVersion": "4.5.2",
   "UpdateKeys": []
 }
