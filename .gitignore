@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+.config/
+*.user
+.vs/
+.idea/
+TestResults/
+.run/
+.mods/
