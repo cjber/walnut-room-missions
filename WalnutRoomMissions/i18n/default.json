@@ -1,0 +1,34 @@
+{
+  "cjber.WalnutRoomMissions_VolcanicPurge_Name": "Volcanic Purge",
+  "cjber.WalnutRoomMissions_VolcanicPurge_Text": "The volcano is crawling with fire-born pests. Clear out 150 of them within the week. I'll make it worth your while.",
+  "cjber.WalnutRoomMissions_VolcanicPurge_Objective_0_Text": "Slay 150 volcano monsters.",
+
+  "cjber.WalnutRoomMissions_IridiumHarvest_Name": "Iridium Harvest",
+  "cjber.WalnutRoomMissions_IridiumHarvest_Text": "Anyone can grow a turnip. Ship 300 iridium-quality fruits or vegetables in a week, and I'll know you're a real farmer.",
+  "cjber.WalnutRoomMissions_IridiumHarvest_Objective_0_Text": "Ship 300 iridium-quality fruits or vegetables.",
+
+  "cjber.WalnutRoomMissions_TropicalAngler_Name": "Tropical Angler",
+  "cjber.WalnutRoomMissions_TropicalAngler_Text": "The waters around Ginger Island hide some colorful catches. Reel in 30 Stingrays, Lionfish or Blue Discus this week.",
+  "cjber.WalnutRoomMissions_TropicalAngler_Objective_0_Text": "Catch 30 Stingrays, Lionfish or Blue Discus.",
+
+  "cjber.WalnutRoomMissions_ArtisanEmpire_Name": "Artisan Empire",
+  "cjber.WalnutRoomMissions_ArtisanEmpire_Text": "Kegs, jars, looms... let's see what your workshop can really do. Ship 250,000g worth of artisan goods in a week.",
+  "cjber.WalnutRoomMissions_ArtisanEmpire_Objective_0_Text": "Ship 250,000g of artisan goods.",
+
+  "cjber.WalnutRoomMissions_FossilDig_Name": "Bones and Embers",
+  "cjber.WalnutRoomMissions_FossilDig_Text": "I'm building a little collection. Bring 100 Bone Fragments and 50 Cinder Shards to my box in the Walnut Room within two weeks.",
+  "cjber.WalnutRoomMissions_FossilDig_Objective_0_Text": "Place 100 Bone Fragments into Qi's collection box.",
+  "cjber.WalnutRoomMissions_FossilDig_Objective_1_Text": "Place 50 Cinder Shards into Qi's collection box.",
+
+  "cjber.WalnutRoomMissions_DeepDive_Name": "Deep Dive",
+  "cjber.WalnutRoomMissions_DeepDive_Text": "Floor 100 of the Skull Cavern is a warm-up. Reach floor 200 within the week.",
+  "cjber.WalnutRoomMissions_DeepDive_Objective_0_Text": "Reach floor 200 of the Skull Cavern.",
+
+  "cjber.WalnutRoomMissions_DiamondRush_Name": "Diamond Rush",
+  "cjber.WalnutRoomMissions_DiamondRush_Text": "Diamonds are a farmer's best friend. Dig up, find or collect 15 of them this week.",
+  "cjber.WalnutRoomMissions_DiamondRush_Objective_0_Text": "Collect 15 Diamonds.",
+
+  "cjber.WalnutRoomMissions_IslandFeast_Name": "Island Feast",
+  "cjber.WalnutRoomMissions_IslandFeast_Text": "I'm hosting a party and the guest list is long. Ship 100 cooked dishes this week.",
+  "cjber.WalnutRoomMissions_IslandFeast_Objective_0_Text": "Ship 100 cooked dishes."
+}
