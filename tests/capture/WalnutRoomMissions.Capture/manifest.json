@@ -1,0 +1,10 @@
+{
+  "Name": "Walnut Room Missions Capture",
+  "Author": "cjber",
+  "Version": "1.0.0",
+  "Description": "Test-only harness for Walnut Room Missions screenshots.",
+  "UniqueID": "cjber.WalnutRoomMissions.Capture",
+  "EntryDll": "WalnutRoomMissionsCapture.dll",
+  "MinimumApiVersion": "4.5.2",
+  "UpdateKeys": []
+}

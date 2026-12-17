@@ -108,12 +108,34 @@ public class MissionCatalogTests
     {
         foreach (MissionDef mission in MissionCatalog.All.Where(m => m.Objectives.Any(o => o.Type == "Donate")))
         {
-            Assert.Contains("!dropbox_QiChallengeBox", mission.RequiredTags);
+            string[] tags = mission.RequiredTags.Split(',').Select(tag => tag.Trim()).ToArray();
+            Assert.Contains("!dropbox_QiChallengeBox", tags);
+            Assert.Contains("island", tags);
             foreach (ObjectiveDef objective in mission.Objectives.Where(o => o.Type == "Donate"))
             {
                 Assert.Equal("QiChallengeBox", objective.Data["DropBox"]);
                 Assert.Equal("QiNutRoom", objective.Data["DropBoxGameLocation"]);
             }
+        }
+    }
+
+    [Fact]
+    public void EveryMissionIsAnIslandOrder()
+    {
+        foreach (MissionDef mission in MissionCatalog.All)
+        {
+            string[] tags = mission.RequiredTags.Split(',').Select(tag => tag.Trim()).ToArray();
+            Assert.Contains("island", tags);
+        }
+    }
+
+    [Fact]
+    public void OrderTextNamesTheItemRewardOnlyWhenOneIsIncluded()
+    {
+        foreach (MissionDef mission in MissionCatalog.All)
+        {
+            Assert.Equal($"[{mission.TextKey}]", mission.OrderText(includeItemReward: false));
+            Assert.Equal($"[{mission.TextKey}] [{mission.RewardKey}]", mission.OrderText(includeItemReward: true));
         }
     }
 
@@ -139,7 +161,7 @@ public class MissionCatalogTests
     [Fact]
     public void TranslationsHaveNoOrphansOrDashes()
     {
-        var keys = MissionCatalog.All.SelectMany(m => m.StringKeys).ToHashSet();
+        var keys = MissionCatalog.All.SelectMany(m => m.StringKeys).Concat(ModTextKeys.All).ToHashSet();
         foreach ((string key, string value) in Translations())
         {
             Assert.Contains(key, keys);
@@ -153,7 +175,14 @@ public class MissionCatalogTests
     {
         MissionDef mission = MissionCatalog.All.First(m => m.Objectives.Count == 2);
         Assert.Equal(
-            new[] { mission.OrderId + "_Name", mission.OrderId + "_Text", mission.OrderId + "_Objective_0_Text", mission.OrderId + "_Objective_1_Text" },
+            new[]
+            {
+                mission.OrderId + "_Name",
+                mission.OrderId + "_Text",
+                mission.OrderId + "_Reward",
+                mission.OrderId + "_Objective_0_Text",
+                mission.OrderId + "_Objective_1_Text",
+            },
             mission.StringKeys.ToArray());
     }
 }

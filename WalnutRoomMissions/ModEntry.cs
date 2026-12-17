@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
@@ -11,27 +12,86 @@ namespace WalnutRoomMissions
 {
     public sealed class ModEntry : Mod
     {
+        private const string ConfigMenuModId = "spacechase0.GenericModConfigMenu";
+
         private ModConfig config = new();
 
         public override void Entry(IModHelper helper)
         {
             this.config = helper.ReadConfig<ModConfig>();
+            if (ConfigRules.Normalize(this.config))
+                helper.WriteConfig(this.config);
+
             helper.Events.Content.AssetRequested += this.OnAssetRequested;
+            helper.Events.GameLoop.GameLaunched += this.OnGameLaunched;
             helper.ConsoleCommands.Add(
                 "walnut_missions",
-                "Lists the Walnut Room missions this mod adds, the reward multiplier and the missions on Qi's board now.",
-                (_, _) => this.LogStatus()
+                helper.Translation.Get(ModTextKeys.CommandDescription),
+                (_, args) => this.OnCommand(args)
             );
         }
 
         private float Multiplier => RewardRules.NormalizeMultiplier(this.config.GemRewardMultiplier);
 
+        private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
+        {
+            IGenericModConfigMenuApi? configMenu = this.Helper.ModRegistry.GetApi<IGenericModConfigMenuApi>(ConfigMenuModId);
+            if (configMenu == null)
+                return;
+
+            configMenu.Register(this.ModManifest, this.ResetConfig, this.SaveConfigAndRefresh);
+            configMenu.AddBoolOption(
+                this.ModManifest,
+                () => this.config.AddMissions,
+                value =>
+                {
+                    this.config.AddMissions = value;
+                },
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigAddMissionsName),
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigAddMissionsTooltip)
+            );
+            configMenu.AddNumberOption(
+                this.ModManifest,
+                () => this.config.GemRewardMultiplier,
+                value =>
+                {
+                    this.config.GemRewardMultiplier = value;
+                },
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigGemMultiplierName),
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigGemMultiplierTooltip),
+                min: RewardRules.MinMultiplier,
+                max: RewardRules.MaxMultiplier,
+                interval: 0.5f,
+                formatValue: value => $"{RewardRules.NormalizeMultiplier(value).ToString("0.##", CultureInfo.InvariantCulture)}x"
+            );
+            configMenu.AddBoolOption(
+                this.ModManifest,
+                () => this.config.ItemRewards,
+                value =>
+                {
+                    this.config.ItemRewards = value;
+                },
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigItemRewardsName),
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigItemRewardsTooltip)
+            );
+            configMenu.AddBoolOption(
+                this.ModManifest,
+                () => this.config.AddShopLoot,
+                value =>
+                {
+                    this.config.AddShopLoot = value;
+                },
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigShopLootName),
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigShopLootTooltip)
+            );
+        }
+
         private void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
         {
             if (e.NameWithoutLocale.IsEquivalentTo("Data/SpecialOrders"))
                 e.Edit(asset => this.EditOrders(asset.AsDictionary<string, SpecialOrderData>().Data), AssetEditPriority.Late);
-            else if (e.NameWithoutLocale.IsEquivalentTo("Strings/SpecialOrderStrings") && this.config.AddMissions)
-                e.Edit(asset => this.EditStrings(asset.AsDictionary<string, string>().Data));
+            else if (e.NameWithoutLocale.IsEquivalentTo("Strings/SpecialOrderStrings"))
+                e.Edit(asset => this.EditStrings(asset.AsDictionary<string, string>().Data), AssetEditPriority.Late);
             else if (e.NameWithoutLocale.IsEquivalentTo("Data/Shops") && this.config.AddShopLoot)
                 e.Edit(asset => this.EditShop(asset.AsDictionary<string, ShopData>().Data), AssetEditPriority.Late);
         }
@@ -50,7 +110,11 @@ namespace WalnutRoomMissions
                 foreach (SpecialOrderRewardData reward in order.Rewards ?? new List<SpecialOrderRewardData>())
                 {
                     if (reward.Type == "Gems" && reward.Data != null && reward.Data.TryGetValue("Amount", out string? amount))
-                        reward.Data["Amount"] = RewardRules.ScaleGemsText(amount, multiplier);
+                    {
+                        string? scaled = RewardRules.ScaleGemsText(amount, multiplier);
+                        if (scaled != null)
+                            reward.Data["Amount"] = scaled;
+                    }
                 }
             }
         }
@@ -59,16 +123,22 @@ namespace WalnutRoomMissions
         {
             var rewards = new List<SpecialOrderRewardData>
             {
-                new() { Type = "Gems", Data = new Dictionary<string, string> { ["Amount"] = mission.Gems.ToString() } },
+                new() { Type = "Gems", Data = new Dictionary<string, string> { ["Amount"] = mission.Gems.ToString(CultureInfo.InvariantCulture) } },
             };
+            bool includeItemReward = false;
             if (this.config.ItemRewards)
             {
                 if (ItemRegistry.Exists("(O)" + mission.Item.ItemId))
                 {
+                    includeItemReward = true;
                     rewards.Add(new SpecialOrderRewardData
                     {
                         Type = "Object",
-                        Data = new Dictionary<string, string> { ["Item"] = mission.Item.ItemId, ["Amount"] = mission.Item.Amount.ToString() },
+                        Data = new Dictionary<string, string>
+                        {
+                            ["Item"] = mission.Item.ItemId,
+                            ["Amount"] = mission.Item.Amount.ToString(CultureInfo.InvariantCulture),
+                        },
                     });
                 }
                 else
@@ -85,12 +155,12 @@ namespace WalnutRoomMissions
                 Condition = "",
                 OrderType = MissionCatalog.QiOrderType,
                 SpecialRule = "",
-                Text = $"[{mission.TextKey}]",
+                Text = mission.OrderText(includeItemReward),
                 Objectives = mission.Objectives.Select((objective, i) => new SpecialOrderObjectiveData
                 {
                     Type = objective.Type,
                     Text = $"[{mission.ObjectiveKey(i)}]",
-                    RequiredCount = objective.RequiredCount.ToString(),
+                    RequiredCount = objective.RequiredCount.ToString(CultureInfo.InvariantCulture),
                     Data = new Dictionary<string, string>(objective.Data),
                 }).ToList(),
                 Rewards = rewards,
@@ -111,7 +181,16 @@ namespace WalnutRoomMissions
                 return;
             }
 
-            foreach (ShopOffer offer in ShopLoot.All)
+            shop.Items ??= new List<ShopItemData>();
+            ShopEditPlan plan = ShopEditRules.Plan(
+                shop.Items.Select(item => new ShopEntry(item.Id, item.ItemId, item.TradeItemId)),
+                ShopLoot.All
+            );
+
+            var removeIds = plan.RemoveIds.ToHashSet(StringComparer.Ordinal);
+            shop.Items.RemoveAll(item => removeIds.Contains(item.Id));
+
+            foreach (ShopOffer offer in plan.AddOffers)
             {
                 if (!ItemRegistry.Exists(offer.ItemId))
                 {
@@ -119,7 +198,6 @@ namespace WalnutRoomMissions
                     continue;
                 }
 
-                shop.Items.RemoveAll(item => item.Id == offer.EntryId);
                 shop.Items.Add(new ShopItemData
                 {
                     Id = offer.EntryId,
@@ -129,6 +207,37 @@ namespace WalnutRoomMissions
                     Price = 0,
                 });
             }
+        }
+
+        private void OnCommand(string[] args)
+        {
+            if (args.Length > 0 && string.Equals(args[0], "reload", StringComparison.OrdinalIgnoreCase))
+                this.ReloadConfig();
+            else
+                this.LogStatus();
+        }
+
+        private void ReloadConfig()
+        {
+            this.config = this.Helper.ReadConfig<ModConfig>();
+            ConfigRules.Normalize(this.config);
+            this.SaveConfigAndRefresh();
+            this.Monitor.Log(this.Helper.Translation.Get(ModTextKeys.CommandReloaded), LogLevel.Info);
+        }
+
+        private void ResetConfig()
+        {
+            this.config = new ModConfig();
+            this.SaveConfigAndRefresh();
+        }
+
+        private void SaveConfigAndRefresh()
+        {
+            ConfigRules.Normalize(this.config);
+            this.Helper.WriteConfig(this.config);
+            this.Helper.GameContent.InvalidateCache("Data/SpecialOrders");
+            this.Helper.GameContent.InvalidateCache("Strings/SpecialOrderStrings");
+            this.Helper.GameContent.InvalidateCache("Data/Shops");
         }
 
         private void LogStatus()

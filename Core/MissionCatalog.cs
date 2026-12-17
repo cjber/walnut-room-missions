@@ -38,12 +38,19 @@ namespace WalnutRoomMissions
         /// <summary>The <c>Strings/SpecialOrderStrings</c> key for the board description.</summary>
         public string TextKey => $"{this.OrderId}_Text";
 
+        /// <summary>The <c>Strings/SpecialOrderStrings</c> key for the sentence describing the item reward.</summary>
+        public string RewardKey => $"{this.OrderId}_Reward";
+
         /// <summary>The <c>Strings/SpecialOrderStrings</c> key for an objective line.</summary>
         public string ObjectiveKey(int index) => $"{this.OrderId}_Objective_{index}_Text";
 
         /// <summary>Every string key this mission needs.</summary>
         public IEnumerable<string> StringKeys =>
-            new[] { this.NameKey, this.TextKey }.Concat(this.Objectives.Select((_, i) => this.ObjectiveKey(i)));
+            new[] { this.NameKey, this.TextKey, this.RewardKey }.Concat(this.Objectives.Select((_, i) => this.ObjectiveKey(i)));
+
+        /// <summary>The board description text, naming the item reward only when one is granted.</summary>
+        public string OrderText(bool includeItemReward) =>
+            includeItemReward ? $"[{this.TextKey}] [{this.RewardKey}]" : $"[{this.TextKey}]";
     }
 
     /// <summary>The missions this mod adds to the Walnut Room board.</summary>
@@ -51,6 +58,7 @@ namespace WalnutRoomMissions
     {
         public const string Prefix = "cjber.WalnutRoomMissions_";
         public const string QiOrderType = "Qi";
+        public const string IslandTag = "island";
         public const string QiDropBox = "QiChallengeBox";
         public const string QiDropBoxLocation = "QiNutRoom";
 
@@ -75,36 +83,36 @@ namespace WalnutRoomMissions
 
         public static readonly IReadOnlyList<MissionDef> All = new[]
         {
-            new MissionDef("VolcanicPurge", "Week", "", 30, new RewardItem("74", 1), new[]
+            new MissionDef("VolcanicPurge", "Week", IslandTag, 30, new RewardItem("74", 1), new[]
             {
                 new ObjectiveDef("Slay", 150, new Dictionary<string, string> { ["TargetName"] = "Magma,Lava Lurk,Hot Head,Dwarvish Sentry" }),
             }),
-            new MissionDef("IridiumHarvest", "Week", "", 30, new RewardItem("918", 20), new[]
+            new MissionDef("IridiumHarvest", "Week", IslandTag, 30, new RewardItem("918", 20), new[]
             {
                 new ObjectiveDef("Ship", 300, Tags("quality_iridium,category_vegetable/category_fruits")),
             }),
-            new MissionDef("TropicalAngler", "Week", "", 25, new RewardItem("GoldenMysteryBox", 2), new[]
+            new MissionDef("TropicalAngler", "Week", IslandTag, 25, new RewardItem("GoldenMysteryBox", 2), new[]
             {
                 new ObjectiveDef("Fish", 30, Tags("id_o_836/id_o_837/id_o_838")),
             }),
-            new MissionDef("ArtisanEmpire", "Week", "", 40, new RewardItem("337", 10), new[]
+            new MissionDef("ArtisanEmpire", "Week", IslandTag, 40, new RewardItem("337", 10), new[]
             {
                 new ObjectiveDef("Ship", 250000, new Dictionary<string, string> { ["AcceptedContextTags"] = "category_artisan_goods", ["UseShipmentValue"] = "true" }),
             }),
-            new MissionDef("FossilDig", "TwoWeeks", "!dropbox_" + QiDropBox, 35, new RewardItem("TreasureTotem", 3), new[]
+            new MissionDef("FossilDig", "TwoWeeks", IslandTag + ",!dropbox_" + QiDropBox, 35, new RewardItem("TreasureTotem", 3), new[]
             {
                 new ObjectiveDef("Donate", 100, Donate("id_o_881")),
                 new ObjectiveDef("Donate", 50, Donate("id_o_848")),
             }),
-            new MissionDef("DeepDive", "Week", "", 50, new RewardItem("74", 2), new[]
+            new MissionDef("DeepDive", "Week", IslandTag, 50, new RewardItem("74", 2), new[]
             {
                 new ObjectiveDef("ReachMineFloor", 200, new Dictionary<string, string> { ["SkullCave"] = "true" }),
             }),
-            new MissionDef("DiamondRush", "Week", "", 25, new RewardItem("74", 1), new[]
+            new MissionDef("DiamondRush", "Week", IslandTag, 25, new RewardItem("74", 1), new[]
             {
                 new ObjectiveDef("Collect", 15, Tags("id_o_72")),
             }),
-            new MissionDef("IslandFeast", "Week", "", 20, new RewardItem("GoldenAnimalCracker", 1), new[]
+            new MissionDef("IslandFeast", "Week", IslandTag, 20, new RewardItem("GoldenAnimalCracker", 1), new[]
             {
                 new ObjectiveDef("Ship", 100, Tags("category_cooking")),
             }),

@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 namespace WalnutRoomMissions
 {
@@ -17,15 +18,24 @@ namespace WalnutRoomMissions
         {
             if (amount <= 0)
                 return amount;
-            int scaled = (int)Math.Round(amount * NormalizeMultiplier(multiplier), MidpointRounding.AwayFromZero);
-            return Math.Max(1, scaled);
+            double scaled = Math.Round(amount * (double)NormalizeMultiplier(multiplier), MidpointRounding.AwayFromZero);
+            if (scaled >= int.MaxValue)
+                return int.MaxValue;
+            return Math.Max(1, (int)scaled);
         }
 
-        /// <summary>Scale a raw <c>Amount</c> value from special order data. Values that are not plain integers (like randomized tokens) are left as-is.</summary>
-        public static string ScaleGemsText(string amount, float multiplier) =>
-            int.TryParse(amount.Trim(), out int value) ? ScaleGems(value, multiplier).ToString() : amount;
+        /// <summary>Scale a raw <c>Amount</c> value from special order data. Blank values and values that are not plain integers (like randomized tokens) are left as-is.</summary>
+        public static string? ScaleGemsText(string? amount, float multiplier)
+        {
+            if (string.IsNullOrWhiteSpace(amount))
+                return amount;
+            return int.TryParse(amount.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)
+                ? ScaleGems(value, multiplier).ToString(CultureInfo.InvariantCulture)
+                : amount;
+        }
 
         /// <summary>Whether a special order belongs on the Walnut Room board.</summary>
-        public static bool IsQiOrder(string? orderType) => orderType == MissionCatalog.QiOrderType;
+        public static bool IsQiOrder(string? orderType) =>
+            string.Equals(orderType?.Trim(), MissionCatalog.QiOrderType, StringComparison.Ordinal);
     }
 }

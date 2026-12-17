@@ -4,9 +4,9 @@ Adds eight new Mr. Qi missions, higher Qi Gem rewards and high-value shop loot t
 
 For Stardew Valley 1.6.15 with SMAPI 4.5.2 or later.
 
-![Qi's special orders board in the Walnut Room showing the Volcanic Purge and Artisan Empire missions](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-board.png)
+![Qi's special orders board showing Volcanic Purge and Artisan Empire with item reward lines](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-board.png)
 
-*Qi's board in the Walnut Room during a real game session, showing two of the new missions with boosted Qi Gem rewards. The board was set to these two missions for the capture; in normal play it rolls two Qi missions each week.*
+*Qi's special orders board showing Volcanic Purge and Artisan Empire, with 45 and 60 Qi Gems and the item reward lines for a Prismatic Shard and 10 Iridium Bars. The board was set to these two missions for the capture; in normal play it rolls two Qi missions each week.*
 
 ## New missions
 
@@ -24,12 +24,12 @@ The new missions join Qi's vanilla challenges in the weekly rotation of the Waln
 ## Stronger rewards
 
 - Every Walnut Room mission, Qi's vanilla ones included, pays 1.5x Qi Gems by default.
-- The item reward is added to your inventory when the mission completes.
+- The item reward is added to your inventory when the mission completes, and the mission description on the board names it while item rewards are on.
 - Qi's shop adds Prismatic Shards (40 gems), Golden Animal Crackers (30), Golden Mystery Boxes (10), Treasure Totems (8), Iridium Sprinklers (6) and Radioactive Bars (5).
 
-![Qi's Walnut Room shop listing Golden Mystery Box, Treasure Totem, Iridium Sprinkler and Radioactive Bar for Qi Gems](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-shop.png)
+![Qi's Gem shop listing Golden Mystery Box for 10 Qi Gems, Treasure Totem for 8, Iridium Sprinkler for 6 and Radioactive Bar for 5](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-shop.png)
 
-*The end of Qi's Walnut Room shop in the same session, with the added loot priced in Qi Gems.*
+*The last four items in Qi's Gem shop: Golden Mystery Box for 10 Qi Gems, Treasure Totem for 8 Qi Gems, Iridium Sprinkler for 6 Qi Gems and Radioactive Bar for 5 Qi Gems.*
 
 ## Install
 
@@ -41,21 +41,27 @@ Requires Stardew Valley 1.6.15, SMAPI 4.5.2 or later, and access to the Walnut R
 
 ## Config
 
-Edit `config.json` in the mod folder after the first launch:
+If Generic Mod Config Menu is installed, the four options appear in its menu and changes apply without restarting. Otherwise edit `config.json` in the mod folder after the first launch:
 
 - `AddMissions` (default `true`): add the new missions to Qi's board.
 - `GemRewardMultiplier` (default `1.5`): Qi Gem multiplier for every Walnut Room mission, 0 to 10. Rewards never drop below 1 gem.
 - `ItemRewards` (default `true`): give the item reward on top of Qi Gems.
 - `AddShopLoot` (default `true`): add the extra loot to Qi's shop.
 
-Reward changes apply to new missions the board offers; a mission already on the board or accepted keeps the reward it was offered with.
+![The Walnut Room Missions page in Generic Mod Config Menu with Add missions, Qi Gem multiplier 1.5x, Item rewards and Shop loot](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/gmcm-settings.png)
+
+*The Walnut Room Missions page in Generic Mod Config Menu, with Add missions on, Qi Gem multiplier at 1.5x, Item rewards on and Shop loot on.*
+
+Reward changes apply to new missions the board offers; a mission already on the board or accepted keeps the reward it was offered with. Shop loot changes apply the next time you open Qi's shop.
 
 ## Console command
 
-`walnut_missions` lists the missions with their current rewards and what is on Qi's board right now.
+`walnut_missions` lists the missions with their current rewards and what is on Qi's board right now. `walnut_missions reload` reloads `config.json` and refreshes the missions, item rewards and shop loot.
 
 ## Compatibility
 
-Works in single player and multiplayer. In multiplayer, install it on the host and every player in the session. The mod changes game data when it loads, adds no world objects and has no custom network code. Removing it leaves your saves loadable.
+Works in single player and multiplayer. In multiplayer, install it on the host and every player in the session, and keep the same config on each. The mod changes game data when it loads, adds no world objects and has no custom network code. Removing it leaves your saves loadable.
+
+Other mods that add Qi missions or change Qi's shop can be installed alongside it. The extra shop offers are skipped when another entry already sells the same item for Qi Gems, and the Qi Gem multiplier applies to every Qi order on the board, including other mods' Qi missions.
 
 Source: https://github.com/cjber/walnut-room-missions

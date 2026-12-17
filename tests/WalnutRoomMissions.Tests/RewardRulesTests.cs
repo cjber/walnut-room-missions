@@ -20,6 +20,13 @@ public class RewardRulesTests
     [Fact]
     public void LeavesZeroRewardsAlone() => Assert.Equal(0, RewardRules.ScaleGems(0, 3f));
 
+    [Fact]
+    public void CapsHugeRewardsInsteadOfOverflowing() =>
+        Assert.Equal(int.MaxValue, RewardRules.ScaleGems(int.MaxValue, 10f));
+
+    [Fact]
+    public void NegativeRewardsAreLeftAlone() => Assert.Equal(-5, RewardRules.ScaleGems(-5, 2f));
+
     [Theory]
     [InlineData(-1f, 0f)]
     [InlineData(100f, 10f)]
@@ -35,11 +42,21 @@ public class RewardRulesTests
     [Fact]
     public void LeavesTokenAmountsAlone() => Assert.Equal("{Reward:Count}", RewardRules.ScaleGemsText("{Reward:Count}", 2f));
 
+    [Fact]
+    public void LeavesBlankAmountTextAlone()
+    {
+        Assert.Null(RewardRules.ScaleGemsText(null, 2f));
+        Assert.Equal("", RewardRules.ScaleGemsText("", 2f));
+        Assert.Equal("   ", RewardRules.ScaleGemsText("   ", 2f));
+    }
+
     [Theory]
     [InlineData("Qi", true)]
+    [InlineData(" Qi ", true)]
     [InlineData("", false)]
     [InlineData(null, false)]
     [InlineData("qi", false)]
+    [InlineData("Gems", false)]
     public void DetectsQiOrders(string? type, bool expected) => Assert.Equal(expected, RewardRules.IsQiOrder(type));
 
     [Fact]
