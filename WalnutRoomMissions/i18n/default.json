@@ -40,8 +40,29 @@
   "cjber.WalnutRoomMissions_IslandFeast_Reward": "I'll add a Golden Animal Cracker to your reward.",
   "cjber.WalnutRoomMissions_IslandFeast_Objective_0_Text": "Ship 100 cooked dishes.",
 
+  "cjber.WalnutRoomMissions_IslandOrchard_Name": "Island Orchard",
+  "cjber.WalnutRoomMissions_IslandOrchard_Text": "Those island trees aren't for decoration. Ship 300 Bananas, Pineapples or Mangoes this week.",
+  "cjber.WalnutRoomMissions_IslandOrchard_Reward": "I'll add 20 Deluxe Fertilizer to your reward.",
+  "cjber.WalnutRoomMissions_IslandOrchard_Objective_0_Text": "Ship 300 Bananas, Pineapples or Mangoes.",
+
+  "cjber.WalnutRoomMissions_DragonHoard_Name": "Dragon's Hoard",
+  "cjber.WalnutRoomMissions_DragonHoard_Text": "Something big once lived under that volcano. Bring 10 Dragon Teeth and 20 Magma Caps to my box in the Walnut Room within two weeks.",
+  "cjber.WalnutRoomMissions_DragonHoard_Reward": "I'll add three Magic Rock Candies to your reward.",
+  "cjber.WalnutRoomMissions_DragonHoard_Objective_0_Text": "Place 10 Dragon Teeth into Qi's collection box.",
+  "cjber.WalnutRoomMissions_DragonHoard_Objective_1_Text": "Place 20 Magma Caps into Qi's collection box.",
+
+  "cjber.WalnutRoomMissions_SerpentHunt_Name": "Serpent Hunt",
+  "cjber.WalnutRoomMissions_SerpentHunt_Text": "The serpents in the Skull Cavern have grown bold. Bring down 150 of them, royal ones included, this week.",
+  "cjber.WalnutRoomMissions_SerpentHunt_Reward": "I'll add 10 Mega Bombs to your reward.",
+  "cjber.WalnutRoomMissions_SerpentHunt_Objective_0_Text": "Slay 150 Serpents or Royal Serpents.",
+
+  "cjber.WalnutRoomMissions_GoldenClutch_Name": "Golden Clutch",
+  "cjber.WalnutRoomMissions_GoldenClutch_Text": "A golden hen is a fine thing. A coop full of them is better. Collect 20 Golden Eggs this week.",
+  "cjber.WalnutRoomMissions_GoldenClutch_Reward": "I'll add a Prismatic Shard to your reward.",
+  "cjber.WalnutRoomMissions_GoldenClutch_Objective_0_Text": "Collect 20 Golden Eggs.",
+
   "config.add_missions.name": "Add missions",
-  "config.add_missions.tooltip": "Add the eight new missions to the special orders board in the Walnut Room.",
+  "config.add_missions.tooltip": "Add the twelve new missions to the special orders board in the Walnut Room.",
   "config.gem_multiplier.name": "Qi Gem multiplier",
   "config.gem_multiplier.tooltip": "Multiplier for the Qi Gem reward of every Walnut Room mission, vanilla ones included. Rewards never drop below 1 gem.",
   "config.item_rewards.name": "Item rewards",

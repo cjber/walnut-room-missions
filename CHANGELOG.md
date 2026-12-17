@@ -8,12 +8,14 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Four new missions: Island Orchard, Dragon's Hoard, Serpent Hunt and Golden Clutch, for twelve in all.
 - Generic Mod Config Menu support: the four options appear in its menu and changes apply without restarting.
 - `walnut_missions reload` console command reloads `config.json` and refreshes the mission data, strings and shop loot.
 - Mission board descriptions name the extra item reward when item rewards are on.
 
 ### Changed
 
+- New icon: a hand-drawn Qi Gem and Golden Walnut.
 - Tropical Angler's board text uses British spelling.
 - Raised the minimum SMAPI version to 4.5.2.
 

@@ -21,7 +21,7 @@ public class MissionCatalogTests
             File.ReadAllText(Path.Combine(RepoRoot(), "WalnutRoomMissions", "i18n", "default.json")))!;
 
     [Fact]
-    public void ShipsTheEightDocumentedMissions()
+    public void ShipsTheTwelveDocumentedMissions()
     {
         var expected = new (string Key, string Name, string Duration, int Gems, string ItemId, int Amount, (string Type, int Count)[] Objectives)[]
         {
@@ -33,6 +33,10 @@ public class MissionCatalogTests
             ("DeepDive", "Deep Dive", "Week", 50, "74", 2, new[] { ("ReachMineFloor", 200) }),
             ("DiamondRush", "Diamond Rush", "Week", 25, "74", 1, new[] { ("Collect", 15) }),
             ("IslandFeast", "Island Feast", "Week", 20, "GoldenAnimalCracker", 1, new[] { ("Ship", 100) }),
+            ("IslandOrchard", "Island Orchard", "Week", 30, "919", 20, new[] { ("Ship", 300) }),
+            ("DragonHoard", "Dragon's Hoard", "TwoWeeks", 40, "279", 3, new[] { ("Donate", 10), ("Donate", 20) }),
+            ("SerpentHunt", "Serpent Hunt", "Week", 30, "288", 10, new[] { ("Slay", 150) }),
+            ("GoldenClutch", "Golden Clutch", "Week", 35, "74", 1, new[] { ("Collect", 20) }),
         };
 
         Assert.Equal(expected.Length, MissionCatalog.All.Count);

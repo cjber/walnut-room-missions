@@ -1,16 +1,16 @@
 # Walnut Room Missions
 
-Adds eight new Mr. Qi missions, higher Qi Gem rewards and high-value shop loot to the Walnut Room on Ginger Island.
+Adds twelve new Mr. Qi missions, higher Qi Gem rewards and high-value shop loot to the Walnut Room on Ginger Island.
 
 For Stardew Valley 1.6.15 with SMAPI 4.5.2 or later.
 
-![Qi's special orders board showing Volcanic Purge and Artisan Empire with item reward lines](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-board.png)
+![Qi's special orders board in the Walnut Room offering Dragon's Hoard for 60 Qi Gems and Serpent Hunt for 45](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-board.png)
 
-*Qi's special orders board showing Volcanic Purge and Artisan Empire, with 45 and 60 Qi Gems and the item reward lines for a Prismatic Shard and 10 Iridium Bars. The board was set to these two missions for the capture; in normal play it rolls two Qi missions each week.*
+*Qi's board offering Dragon's Hoard (60 Qi Gems and three Magic Rock Candies) and Serpent Hunt (45 Qi Gems and 10 Mega Bombs). The board was set to these two for the capture; in normal play it rolls two Qi missions each week.*
 
 ## New missions
 
-The new missions join Qi's vanilla challenges in the weekly rotation of the Walnut Room board:
+The new missions join Qi's own challenges in the weekly rotation of the Walnut Room board, and none of them repeats one:
 
 - **Volcanic Purge**: slay 150 volcano monsters in a week. 30 Qi Gems + Prismatic Shard.
 - **Iridium Harvest**: ship 300 iridium-quality fruits or vegetables in a week. 30 Qi Gems + 20 Hyper Speed-Gro.
@@ -20,6 +20,10 @@ The new missions join Qi's vanilla challenges in the weekly rotation of the Waln
 - **Deep Dive**: reach floor 200 of the Skull Cavern in a week. 50 Qi Gems + 2 Prismatic Shards.
 - **Diamond Rush**: collect 15 Diamonds in a week. 25 Qi Gems + Prismatic Shard.
 - **Island Feast**: ship 100 cooked dishes in a week. 20 Qi Gems + Golden Animal Cracker.
+- **Island Orchard**: ship 300 Bananas, Pineapples or Mangoes in a week. 30 Qi Gems + 20 Deluxe Fertilizer.
+- **Dragon's Hoard**: put 10 Dragon Teeth and 20 Magma Caps in Qi's box within two weeks. 40 Qi Gems + 3 Magic Rock Candies.
+- **Serpent Hunt**: slay 150 Serpents or Royal Serpents in a week. 30 Qi Gems + 10 Mega Bombs.
+- **Golden Clutch**: collect 20 Golden Eggs in a week. 35 Qi Gems + Prismatic Shard.
 
 ## Stronger rewards
 

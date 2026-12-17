@@ -116,6 +116,23 @@ namespace WalnutRoomMissions
             {
                 new ObjectiveDef("Ship", 100, Tags("category_cooking")),
             }),
+            new MissionDef("IslandOrchard", "Week", IslandTag, 30, new RewardItem("919", 20), new[]
+            {
+                new ObjectiveDef("Ship", 300, Tags("id_o_91/id_o_832/id_o_834")),
+            }),
+            new MissionDef("DragonHoard", "TwoWeeks", IslandTag + ",!dropbox_" + QiDropBox, 40, new RewardItem("279", 3), new[]
+            {
+                new ObjectiveDef("Donate", 10, Donate("id_o_852")),
+                new ObjectiveDef("Donate", 20, Donate("id_o_851")),
+            }),
+            new MissionDef("SerpentHunt", "Week", IslandTag, 30, new RewardItem("288", 10), new[]
+            {
+                new ObjectiveDef("Slay", 150, new Dictionary<string, string> { ["TargetName"] = "Serpent" }),
+            }),
+            new MissionDef("GoldenClutch", "Week", IslandTag, 35, new RewardItem("74", 1), new[]
+            {
+                new ObjectiveDef("Collect", 20, Tags("id_o_928")),
+            }),
         };
     }
 }

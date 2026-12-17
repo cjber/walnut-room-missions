@@ -1,6 +1,6 @@
 # Third-party notices
 
-Walnut Room Missions ships no borrowed code, data or art. The icon is composed from the game's Mr. Qi sprite in `Characters/MrQi` and the Qi Gem and Prismatic Shard sprites in `Maps/springobjects`; screenshots show Stardew Valley game art. No game files are redistributed.
+Walnut Room Missions ships no borrowed code, data or art. The icon is drawn for this mod pixel by pixel in `scripts/icon.py`; screenshots show Stardew Valley game art. No game files are redistributed.
 
 It builds against and runs on:
 

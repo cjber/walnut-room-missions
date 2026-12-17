@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild docs/screenshots from a real game session on Xvfb.
+# Check every mission in a real game session on Xvfb, then rebuild docs/screenshots.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,6 +13,9 @@ if [ -x "$HOME/.dotnet/dotnet" ] && ! command -v dotnet >/dev/null 2>&1; then
 fi
 export DOTNET_CLI_HOME="${DOTNET_CLI_HOME:-$HOME}"
 DOTNET="$(command -v dotnet)"
+# No MSBuild or Roslyn servers: one outliving the build would inherit a capture lock held by the caller.
+export DOTNET_CLI_USE_MSBUILD_SERVER=0
+NO_SERVERS=(-p:UseSharedCompilation=false -nodeReuse:false)
 
 if [ ! -x "$GAME_PATH/StardewModdingAPI" ]; then
   echo "Stardew Valley with SMAPI not found at '$GAME_PATH' (set GAME_PATH)." >&2
@@ -24,15 +27,14 @@ MODS="$CACHE/mods"
 DATA="$CACHE/sdv-data"
 GMCM="$CACHE/gmcm"
 SHOTS="$CACHE/capture-shots"
-TEXTURES="$CACHE/capture-textures"
 LOG="$CACHE/capture.log"
 FIFO="$CACHE/capture-stdin"
 SAVE_SLOT="CaptureFarm_424242"
 
 mkdir -p "$CACHE"
 
-"$DOTNET" build WalnutRoomMissions -c Release --nologo -v q -p:GamePath="$GAME_PATH"
-"$DOTNET" build tests/capture/WalnutRoomMissions.Capture -c Release --nologo -v q -p:GamePath="$GAME_PATH"
+"$DOTNET" build WalnutRoomMissions -c Release --nologo -v q "${NO_SERVERS[@]}" -p:GamePath="$GAME_PATH"
+"$DOTNET" build tests/capture/WalnutRoomMissions.Capture -c Release --nologo -v q "${NO_SERVERS[@]}" -p:GamePath="$GAME_PATH"
 
 if [ -d "$GAME_PATH/Mods/GenericModConfigMenu" ] && [ -f "$GAME_PATH/Mods/GenericModConfigMenu/GenericModConfigMenu.dll" ]; then
   rm -rf "$GMCM"
@@ -48,7 +50,7 @@ elif [ ! -f "$GMCM/GenericModConfigMenu.dll" ]; then
   git -C "$GMCM_SRC" fetch -q --depth 1 origin "$GMCM_COMMIT"
   git -C "$GMCM_SRC" checkout -q FETCH_HEAD
   (cd "$GMCM_SRC/shared" && ln -sfn APIs SpaceShared.Mods/apis && ln -sfn UI SpaceShared.Mods/ui && ln -sfn ContentAssets SpaceShared.SourceGen/contentassets && ln -sfn Content SpaceShared.SourceGen/content)
-  "$DOTNET" build "$GMCM_SRC/framework/GenericModConfigMenu/GenericModConfigMenu.csproj" -c Release --nologo -v q -clp:ErrorsOnly \
+  "$DOTNET" build "$GMCM_SRC/framework/GenericModConfigMenu/GenericModConfigMenu.csproj" -c Release --nologo -v q -clp:ErrorsOnly "${NO_SERVERS[@]}" \
     -p:GamePath="$GAME_PATH" -p:SolutionDir="$GMCM_SRC/"
   cp "$GMCM_SRC/framework/GenericModConfigMenu/manifest.json" \
     "$GMCM_SRC/framework/GenericModConfigMenu/bin/Release/GenericModConfigMenu.dll" \
@@ -56,9 +58,9 @@ elif [ ! -f "$GMCM/GenericModConfigMenu.dll" ]; then
   cp -a "$GMCM_SRC/framework/GenericModConfigMenu/i18n" "$GMCM_SRC/framework/GenericModConfigMenu/assets" "$GMCM/"
 fi
 
-rm -rf "$MODS" "$DATA" "$SHOTS" "$TEXTURES"
+rm -rf "$MODS" "$DATA" "$SHOTS"
 mkdir -p "$MODS/WalnutRoomMissions" "$MODS/WalnutRoomMissionsCapture" "$MODS/GenericModConfigMenu" \
-  "$DATA/StardewValley/Saves" "$SHOTS" "$TEXTURES"
+  "$DATA/StardewValley/Saves" "$SHOTS"
 cp WalnutRoomMissions/bin/Release/net6.0/WalnutRoomMissions.dll WalnutRoomMissions/manifest.json "$MODS/WalnutRoomMissions/"
 cp -a WalnutRoomMissions/i18n "$MODS/WalnutRoomMissions/"
 cp tests/capture/WalnutRoomMissions.Capture/bin/Release/net6.0/WalnutRoomMissionsCapture.dll \
@@ -72,7 +74,6 @@ mkfifo "$FIFO"
 export XDG_CONFIG_HOME="$DATA"
 export WR_CAPTURE_SAVE="$SAVE_SLOT"
 export WR_CAPTURE_OUT="$SHOTS"
-export WR_CAPTURE_TEXTURES="$TEXTURES"
 
 setsid "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$FIFO" > "$LOG" 2>&1 &
 pid=$!
@@ -120,6 +121,10 @@ if grep -E '\[Walnut Room Missions\] (ERROR|FATAL)|\[Walnut Room Missions Captur
   echo "capture: SMAPI reported an error" >&2
   exit 1
 fi
+if ! grep -q "mission check passed" "$LOG"; then
+  echo "capture: the in-game mission check did not run" >&2
+  exit 1
+fi
 if ! grep -q "capture complete" "$LOG"; then
   echo "capture: game did not finish the capture sequence" >&2
   tail -80 "$LOG" >&2
@@ -146,8 +151,10 @@ for name in ("qi-board", "qi-shop", "gmcm-settings"):
         raise SystemExit(f"{path}: unexpected size {image.size}")
     brightness = sum(ImageStat.Stat(image).mean) / 3
     stddev = ImageStat.Stat(image.convert("L")).stddev[0]
-    if brightness < 45 or stddev < 8:
-        raise SystemExit(f"{path}: too dark or blank (mean {brightness:.1f}, std {stddev:.1f})")
+    # A blank or frozen frame is near uniform. Mean brightness is no test: the Walnut Room is a small
+    # map the game centres, so Qi's menus cover it and leave the void around it black.
+    if stddev < 8:
+        raise SystemExit(f"{path}: blank (mean {brightness:.1f}, std {stddev:.1f})")
     print(f"{name}.png: 1600x900 mean brightness {brightness:.1f} std {stddev:.1f}")
 PY
 
