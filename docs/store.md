@@ -53,17 +53,17 @@ Qi's Walnut Room shop sells Prismatic Shards (40 Qi Gems), Golden Animal Cracker
 
 The last four items of that stock: Golden Mystery Box for 10 Qi Gems, Treasure Totem for 8, Iridium Sprinkler for 6 and Radioactive Bar for 5.
 
-Ranks add a reserve: Omni Geode (2) and Mega Bomb (3) for Regulars, Magic Rock Candy (20) and Iridium Bar (4) for Partners, and Golden Walnut (50) for Insiders.
+Ranks add a reserve: Omni Geode (2) and Mega Bomb (3) for Regulars, Magic Rock Candy (20) and Iridium Bar (4) for Partners, and Golden Coconut (50) for Insiders.
 
-![Qi's Gem shop listing Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Walnut for 50](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-reserve.png)
+![Qi's Gem shop listing Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Coconut for 50](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-reserve.png)
 
-The reserve stock at Qi's Insider: Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Walnut for 50.
+The reserve stock at Qi's Insider: Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Coconut for 50.
 
 ## Config
 
 If Generic Mod Config Menu is installed, the five options appear in its menu and changes apply without restarting. Otherwise edit `config.json` in the mod folder after the first launch:
 
-- `AddMissions` (default `true`): add the new missions to Qi's board.
+- `AddMissions` (default `true`): add the new missions, and the contracts when `QiStanding` is on, to Qi's board.
 - `GemRewardMultiplier` (default `1.5`): Qi Gem multiplier for every Walnut Room mission, 0 to 10. Rewards never drop below 1 gem.
 - `ItemRewards` (default `true`): give the item reward on top of Qi Gems.
 - `QiStanding` (default `true`): rank letters, the three contracts and the reserve shop stock.

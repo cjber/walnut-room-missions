@@ -23,6 +23,7 @@ public sealed class CaptureMod : Mod
     private const string ContractLeftId = Prefix + "SlayerContract";
     private const string ContractRightId = Prefix + "GrowerContract";
     private static readonly string[] RankKeys = { "Regular", "Partner", "Insider" };
+    private static readonly string[] ContractKeys = { "SlayerContract", "GrowerContract", "CollectorContract" };
     private static readonly string[] BaseMissions = { "VolcanicPurge", "IridiumHarvest", "TropicalAngler" };
     private const int ExpectedMissions = 15;
 
@@ -236,7 +237,7 @@ public sealed class CaptureMod : Mod
     /// <summary>The gate a rank puts on contracts: closed with no rank, open once the rank's flag is set.</summary>
     private void VerifyGating()
     {
-        foreach (string key in new[] { "SlayerContract", "GrowerContract", "CollectorContract" })
+        foreach (string key in ContractKeys)
         {
             SpecialOrderData order = DataLoader.SpecialOrders(Game1.content)[Prefix + key];
             if (string.IsNullOrEmpty(order.Condition))
@@ -248,7 +249,7 @@ public sealed class CaptureMod : Mod
         foreach ((string rank, int i) in RankKeys.Select((r, i) => (r, i)))
         {
             Game1.player.mailReceived.Add(Prefix + "Rank_" + rank);
-            string key = new[] { "SlayerContract", "GrowerContract", "CollectorContract" }[i];
+            string key = ContractKeys[i];
             SpecialOrderData order = DataLoader.SpecialOrders(Game1.content)[Prefix + key];
             if (!GameStateQuery.CheckConditions(order.Condition))
                 throw new InvalidOperationException($"{key} stays closed after {rank}");
@@ -318,7 +319,7 @@ public sealed class CaptureMod : Mod
     {
         if (Game1.activeClickableMenu is not ShopMenu shop)
             throw new InvalidOperationException("the shop is not open");
-        int count = shop.forSale.Count(item => item.Name is "Omni Geode" or "Magic Rock Candy" or "Golden Walnut");
+        int count = shop.forSale.Count(item => item.Name is "Omni Geode" or "Magic Rock Candy" or "Golden Coconut");
         if (reserve && count != 3)
             throw new InvalidOperationException($"the reserve stock is missing from the shop (found {count} of 3 probe items)");
         if (!reserve && count != 0)

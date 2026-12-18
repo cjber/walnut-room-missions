@@ -14,7 +14,7 @@ All notable changes to this project are documented here. The format follows
 - `QiStanding` option, in the config menu too, to turn the standing system off.
 - `walnut_missions` shows your rank and how many missions are left for the next one.
 - Four new missions: Island Orchard, Dragon's Hoard, Serpent Hunt and Golden Clutch, for twelve in all.
-- Generic Mod Config Menu support: the four options appear in its menu and changes apply without restarting.
+- Generic Mod Config Menu support: the five options appear in its menu and changes apply without restarting.
 - `walnut_missions reload` console command reloads `config.json` and refreshes the mission data, strings and shop loot.
 - Mission board descriptions name the extra item reward when item rewards are on.
 

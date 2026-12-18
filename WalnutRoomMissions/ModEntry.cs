@@ -106,7 +106,7 @@ namespace WalnutRoomMissions
                 e.Edit(asset => this.EditOrders(asset.AsDictionary<string, SpecialOrderData>().Data), AssetEditPriority.Late);
             else if (e.NameWithoutLocale.IsEquivalentTo("Strings/SpecialOrderStrings"))
                 e.Edit(asset => this.EditStrings(asset.AsDictionary<string, string>().Data), AssetEditPriority.Late);
-            else if (e.NameWithoutLocale.IsEquivalentTo("Data/Mail") && this.config.QiStanding)
+            else if (e.NameWithoutLocale.IsEquivalentTo("Data/Mail"))
                 e.Edit(asset => this.EditMail(asset.AsDictionary<string, string>().Data), AssetEditPriority.Late);
             else if (e.NameWithoutLocale.IsEquivalentTo("Data/Shops"))
                 e.Edit(asset => this.EditShop(asset.AsDictionary<string, ShopData>().Data), AssetEditPriority.Late);
@@ -211,7 +211,7 @@ namespace WalnutRoomMissions
             {
                 Game1.player.mailReceived.Add(rank.FlagKey);
                 Game1.player.mailForTomorrow.Add(rank.LetterKey);
-                this.Monitor.Log($"Mr. Qi now regards you as a {this.Helper.Translation.Get(rank.NameKey)} ({completed} missions completed).", LogLevel.Info);
+                this.Monitor.Log($"Mr. Qi now regards you as {this.Helper.Translation.Get(rank.NameKey)} ({completed} missions completed).", LogLevel.Info);
             }
         }
 

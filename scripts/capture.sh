@@ -100,6 +100,10 @@ if ! grep -q "standing check passed" "$LOG"; then
   echo "capture: the in-game standing check did not run" >&2
   exit 1
 fi
+if ! grep -q "contract gating check passed" "$LOG"; then
+  echo "capture: the in-game contract gating check did not run" >&2
+  exit 1
+fi
 if ! grep -q "mission check passed" "$LOG"; then
   echo "capture: the in-game mission check did not run" >&2
   exit 1

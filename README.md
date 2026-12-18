@@ -56,7 +56,7 @@ Mr. Qi keeps count of the new missions you finish. Each mission counts once, for
 | --- | --- | --- | --- | --- |
 | Qi's Regular | 3 | 5 Mega Bombs | Slayer's Contract | Omni Geode (2), Mega Bomb (3) |
 | Qi's Partner | 6 | 2 Magic Rock Candies | Grower's Contract | Magic Rock Candy (20), Iridium Bar (4) |
-| Qi's Insider | 9 | Prismatic Shard | Collector's Contract | Golden Walnut (50) |
+| Qi's Insider | 9 | Prismatic Shard | Collector's Contract | Golden Coconut (50) |
 
 ![Mr. Qi's letter to a new Qi's Regular with five Mega Bombs enclosed](docs/screenshots/qi-letter.png)
 
@@ -95,9 +95,9 @@ Qi's Walnut Room shop also sells the items below from the start, and keeps the r
 
 *The last four items in Qi's Gem shop: Golden Mystery Box for 10 Qi Gems, Treasure Totem for 8 Qi Gems, Iridium Sprinkler for 6 Qi Gems and Radioactive Bar for 5 Qi Gems.*
 
-![Qi's Gem shop listing Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Walnut for 50](docs/screenshots/qi-reserve.png)
+![Qi's Gem shop listing Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Coconut for 50](docs/screenshots/qi-reserve.png)
 
-*The reserve stock at Qi's Insider: Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Walnut for 50. Omni Geode, the Regular stock, sits just above.*
+*The reserve stock at Qi's Insider: Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Coconut for 50. Omni Geode, the Regular stock, sits just above.*
 
 Run `walnut_missions` in the SMAPI console to list the missions with their current rewards, your standing and what is on Qi's board right now. Run `walnut_missions reload` to reload `config.json` and refresh the missions, item rewards and shop loot without restarting.
 
@@ -107,7 +107,7 @@ Run `walnut_missions` in the SMAPI console to list the missions with their curre
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `AddMissions` | `true` | Add the twelve new missions to Qi's board. |
+| `AddMissions` | `true` | Add the twelve new missions, and the contracts when `QiStanding` is on, to Qi's board. |
 | `GemRewardMultiplier` | `1.5` | Multiplier for the Qi Gem reward of every Walnut Room mission, vanilla ones included (0 to 10; rewards never drop below 1 gem). |
 | `ItemRewards` | `true` | Give the item reward on top of Qi Gems for the new missions. |
 | `QiStanding` | `true` | Track Qi's standing: rank letters, the three contracts and the reserve shop stock. Earned ranks are kept while it is off. |

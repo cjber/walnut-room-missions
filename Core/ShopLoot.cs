@@ -39,7 +39,7 @@ namespace WalnutRoomMissions
             new ShopOffer("(O)288", 3, 1),
             new ShopOffer("(O)279", 20, 2),
             new ShopOffer("(O)337", 4, 2),
-            new ShopOffer("(O)73", 50, 3),
+            new ShopOffer("(O)791", 50, 3),
         };
     }
 }
