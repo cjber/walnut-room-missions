@@ -1,26 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "4e57854872d659cc5e09fc666eb139ac1a2637ad1cda9050c8ecbca6ac13c6d5",
-  "source_commit": "816a12de845ab58b9cbc31c3c1c69b1cc5f3f6a9",
+  "input_digest": "6b86240016d6026f86f1addc0538f08864a664a839f50a9b5d2622f3a1e446d1",
+  "digest_scheme": 3,
+  "source_commit": "ada9285eda85d13232d604b16c4e0adbc571d556",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T03:27:00Z"
+    "finished_at": "2026-12-18T21:46:49Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T03:27:14Z",
+    "reviewed_at": "2026-12-18T21:47:00Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Shows the new missions, where the board is, and the new shop items."
+      "note": "Shots show the missions board, standing letter, contracts, shop and reserve stock."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/qi-board.png",
       "kind": "capture",
-      "sha256": "13482fe2e0537d933fea954a935fae8a80d6340bbd53a3d2b12c72a73a7d2a28",
+      "sha256": "880b616ac195bf54419ba4eb821784d1b0cfb3763682eb8d32787acfeef180f8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -31,7 +32,55 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lead: Mr. Qi's board offering Dragon's Hoard and Serpent Hunt, with every line of text and both rewards readable."
+      "note": "Lead composed at 0.7 UI scale so the room shows around the menu; compared with the full-size board candidate and chosen for context."
+    },
+    {
+      "path": "docs/screenshots/qi-contracts.png",
+      "kind": "capture",
+      "sha256": "6e95330ee5918c7540fc61da7e45ef650cd73e981214e4a930670efa475b0d92",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Two contracts with objectives readable."
+    },
+    {
+      "path": "docs/screenshots/qi-letter.png",
+      "kind": "capture",
+      "sha256": "10c8305c60477486c5ac5d679d2efe99a3e2d2e96d10f546255c5b21901517ed",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Letter menu, readable."
+    },
+    {
+      "path": "docs/screenshots/qi-reserve.png",
+      "kind": "capture",
+      "sha256": "e2bae78db536e54e7c0d1fa426ae4b641d1a4b038ce23955be1f4c46dde7fb0c",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Reserve stock rows readable."
     },
     {
       "path": "docs/screenshots/qi-room.png",
@@ -47,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The Walnut Room with the player at the mission board and Mr. Qi at his desk. It is dark because the room is dark in game."
+      "note": "Room with player at board and Qi."
     },
     {
       "path": "docs/screenshots/qi-shop.png",
       "kind": "capture",
-      "sha256": "1a04321fa99cd9af5f1aac69c510eb2510e3df1993c2e5e03816150763b1ef0f",
+      "sha256": "7c2ba899ac62d5f4f8f1d0d329c520b4eb5c9daa1cc065f7da9c89be40c1453f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,7 +112,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Qi's Gem shop listing the four new items and their prices."
+      "note": "Shop rows readable."
     },
     {
       "path": "media/icon-400.png",
@@ -72,7 +121,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "A single pixel-art Qi gem, readable at 64 px, with no text or frame."
+      "note": "Drawn pixel gem icon, readable at small size."
     }
   ]
 }
