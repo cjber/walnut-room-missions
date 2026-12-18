@@ -63,7 +63,7 @@ public class MissionCatalogTests
     [Fact]
     public void MissionKeysAreUniqueAndPrefixed()
     {
-        var ids = MissionCatalog.All.Select(m => m.OrderId).ToList();
+        var ids = MissionCatalog.Every.Select(m => m.OrderId).ToList();
         Assert.Equal(ids.Count, ids.Distinct().Count());
         Assert.All(ids, id => Assert.StartsWith("cjber.WalnutRoomMissions_", id));
         Assert.All(ids, id => Assert.DoesNotContain(':', id));
@@ -72,7 +72,7 @@ public class MissionCatalogTests
     [Fact]
     public void MissionsUseVanillaDurationsAndObjectives()
     {
-        foreach (MissionDef mission in MissionCatalog.All)
+        foreach (MissionDef mission in MissionCatalog.Every)
         {
             Assert.Contains(mission.Duration, MissionCatalog.Durations);
             Assert.NotEmpty(mission.Objectives);
@@ -84,15 +84,15 @@ public class MissionCatalogTests
     [Fact]
     public void EveryMissionGivesGemsAndAnItem()
     {
-        Assert.All(MissionCatalog.All, m => Assert.True(m.Gems > 0));
-        Assert.All(MissionCatalog.All, m => Assert.True(m.Item.Amount > 0));
-        Assert.All(MissionCatalog.All, m => Assert.DoesNotContain("(", m.Item.ItemId));
+        Assert.All(MissionCatalog.Every, m => Assert.True(m.Gems > 0));
+        Assert.All(MissionCatalog.Every, m => Assert.True(m.Item.Amount > 0));
+        Assert.All(MissionCatalog.Every, m => Assert.DoesNotContain("(", m.Item.ItemId));
     }
 
     [Fact]
     public void TaggedObjectivesHaveTags()
     {
-        foreach (ObjectiveDef objective in MissionCatalog.All.SelectMany(m => m.Objectives).Where(o => o.Type is "Ship" or "Fish" or "Collect" or "Donate"))
+        foreach (ObjectiveDef objective in MissionCatalog.Every.SelectMany(m => m.Objectives).Where(o => o.Type is "Ship" or "Fish" or "Collect" or "Donate"))
         {
             Assert.True(objective.Data.TryGetValue("AcceptedContextTags", out string? tags));
             Assert.False(string.IsNullOrWhiteSpace(tags));
@@ -103,14 +103,14 @@ public class MissionCatalogTests
     [Fact]
     public void SlayObjectivesNameTargets()
     {
-        foreach (ObjectiveDef objective in MissionCatalog.All.SelectMany(m => m.Objectives).Where(o => o.Type == "Slay"))
+        foreach (ObjectiveDef objective in MissionCatalog.Every.SelectMany(m => m.Objectives).Where(o => o.Type == "Slay"))
             Assert.False(string.IsNullOrWhiteSpace(objective.Data["TargetName"]));
     }
 
     [Fact]
     public void DonationMissionsUseQiBoxAndWaitForItToBeFree()
     {
-        foreach (MissionDef mission in MissionCatalog.All.Where(m => m.Objectives.Any(o => o.Type == "Donate")))
+        foreach (MissionDef mission in MissionCatalog.Every.Where(m => m.Objectives.Any(o => o.Type == "Donate")))
         {
             string[] tags = mission.RequiredTags.Split(',').Select(tag => tag.Trim()).ToArray();
             Assert.Contains("!dropbox_QiChallengeBox", tags);
@@ -126,14 +126,14 @@ public class MissionCatalogTests
     public void NoMissionUsesTheIslandTag()
     {
         // The board paints the island order paper over Qi's dark board for any tag containing "island", which hides the white text.
-        foreach (MissionDef mission in MissionCatalog.All)
+        foreach (MissionDef mission in MissionCatalog.Every)
             Assert.DoesNotContain("island", mission.RequiredTags);
     }
 
     [Fact]
     public void OrderTextNamesTheItemRewardOnlyWhenOneIsIncluded()
     {
-        foreach (MissionDef mission in MissionCatalog.All)
+        foreach (MissionDef mission in MissionCatalog.Every)
         {
             Assert.Equal($"[{mission.TextKey}]", mission.OrderText(includeItemReward: false));
             Assert.Equal($"[{mission.TextKey}] [{mission.RewardKey}]", mission.OrderText(includeItemReward: true));
@@ -143,7 +143,7 @@ public class MissionCatalogTests
     [Fact]
     public void ShipmentValueMissionsUseLargeCounts()
     {
-        foreach (ObjectiveDef objective in MissionCatalog.All.SelectMany(m => m.Objectives)
+        foreach (ObjectiveDef objective in MissionCatalog.Every.SelectMany(m => m.Objectives)
                      .Where(o => o.Data.TryGetValue("UseShipmentValue", out string? v) && v == "true"))
             Assert.True(objective.RequiredCount >= 10000);
     }
@@ -152,7 +152,7 @@ public class MissionCatalogTests
     public void EveryStringKeyIsTranslated()
     {
         Dictionary<string, string> translations = Translations();
-        foreach (string key in MissionCatalog.All.SelectMany(m => m.StringKeys))
+        foreach (string key in MissionCatalog.Every.SelectMany(m => m.StringKeys))
         {
             Assert.True(translations.ContainsKey(key), $"Missing translation {key}");
             Assert.False(string.IsNullOrWhiteSpace(translations[key]));
@@ -162,7 +162,7 @@ public class MissionCatalogTests
     [Fact]
     public void TranslationsHaveNoOrphansOrDashes()
     {
-        var keys = MissionCatalog.All.SelectMany(m => m.StringKeys).Concat(ModTextKeys.All).ToHashSet();
+        var keys = MissionCatalog.Every.SelectMany(m => m.StringKeys).Concat(QiStanding.StringKeys).Concat(ModTextKeys.All).ToHashSet();
         foreach ((string key, string value) in Translations())
         {
             Assert.Contains(key, keys);

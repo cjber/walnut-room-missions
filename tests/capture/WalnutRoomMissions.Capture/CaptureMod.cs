@@ -20,7 +20,11 @@ public sealed class CaptureMod : Mod
     private const string Prefix = "cjber.WalnutRoomMissions_";
     private const string LeftOrderId = Prefix + "DragonHoard";
     private const string RightOrderId = Prefix + "SerpentHunt";
-    private const int ExpectedMissions = 12;
+    private const string ContractLeftId = Prefix + "SlayerContract";
+    private const string ContractRightId = Prefix + "GrowerContract";
+    private static readonly string[] RankKeys = { "Regular", "Partner", "Insider" };
+    private static readonly string[] BaseMissions = { "VolcanicPurge", "IridiumHarvest", "TropicalAngler" };
+    private const int ExpectedMissions = 15;
 
     private readonly string? outputDir = Environment.GetEnvironmentVariable("WR_CAPTURE_OUT");
 
@@ -128,6 +132,23 @@ public sealed class CaptureMod : Mod
         {
             case 0:
                 this.VerifyMissions();
+                this.VerifyGating();
+                this.CompleteThreeMissions();
+                Game1.NewDay(0f);
+                this.step = 100;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(6);
+                break;
+            case 100:
+                if (Game1.fadeToBlack || Game1.fadeToBlackAlpha > 0f || Game1.activeClickableMenu is not null)
+                {
+                    this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                    if (Game1.activeClickableMenu is not null && ++this.settleAttempts > 20)
+                        throw new InvalidOperationException($"a menu is blocking the new day: {Game1.activeClickableMenu.GetType().Name}");
+                    break;
+                }
+                this.VerifyStanding();
+                this.ResetStanding();
+                this.settleAttempts = 0;
                 this.PrepareWorld();
                 this.step = 1;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
@@ -145,6 +166,8 @@ public sealed class CaptureMod : Mod
             case 2:
                 this.RequireClearFrame();
                 this.TakeScreenshot("qi-room");
+                // A smaller menu leaves the room around the board in frame, which is the composed lead.
+                this.SetUiScale(0.7f);
                 this.OpenBoard();
                 this.step = 3;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
@@ -152,6 +175,7 @@ public sealed class CaptureMod : Mod
             case 3:
                 this.TakeScreenshot("qi-board");
                 this.CloseMenu();
+                this.SetUiScale(1f);
                 this.step = 4;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
@@ -161,20 +185,144 @@ public sealed class CaptureMod : Mod
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
                 break;
             case 5:
+                this.RequireShopStock(reserve: false);
                 this.TakeScreenshot("qi-shop");
                 this.CloseMenu();
+                this.GrantRanks();
+                this.OpenBoard();
                 this.step = 6;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
                 break;
             case 6:
-                this.Monitor.Log("capture complete", LogLevel.Info);
+                this.TakeScreenshot("qi-contracts");
+                this.CloseMenu();
                 this.step = 7;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
             case 7:
+                this.OpenLetter();
+                this.step = 8;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
+                break;
+            case 8:
+                this.TakeScreenshot("qi-letter");
+                this.CloseMenu();
+                this.step = 9;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                break;
+            case 9:
+                this.OpenShop();
+                this.step = 10;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
+                break;
+            case 10:
+                this.RequireShopStock(reserve: true);
+                this.TakeScreenshot("qi-reserve");
+                this.CloseMenu();
+                this.step = 11;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                break;
+            case 11:
+                this.Monitor.Log("capture complete", LogLevel.Info);
+                this.step = 12;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                break;
+            case 12:
                 Environment.Exit(0);
                 break;
         }
+    }
+
+    /// <summary>The gate a rank puts on contracts: closed with no rank, open once the rank's flag is set.</summary>
+    private void VerifyGating()
+    {
+        foreach (string key in new[] { "SlayerContract", "GrowerContract", "CollectorContract" })
+        {
+            SpecialOrderData order = DataLoader.SpecialOrders(Game1.content)[Prefix + key];
+            if (string.IsNullOrEmpty(order.Condition))
+                throw new InvalidOperationException($"{key} has no rank condition");
+            if (GameStateQuery.CheckConditions(order.Condition))
+                throw new InvalidOperationException($"{key} is open before any rank is reached");
+        }
+
+        foreach ((string rank, int i) in RankKeys.Select((r, i) => (r, i)))
+        {
+            Game1.player.mailReceived.Add(Prefix + "Rank_" + rank);
+            string key = new[] { "SlayerContract", "GrowerContract", "CollectorContract" }[i];
+            SpecialOrderData order = DataLoader.SpecialOrders(Game1.content)[Prefix + key];
+            if (!GameStateQuery.CheckConditions(order.Condition))
+                throw new InvalidOperationException($"{key} stays closed after {rank}");
+        }
+        this.ResetStanding();
+        this.Monitor.Log("contract gating check passed", LogLevel.Info);
+    }
+
+    private void CompleteThreeMissions()
+    {
+        foreach (string key in BaseMissions)
+            Game1.player.team.completedSpecialOrders.Add(Prefix + key);
+    }
+
+    /// <summary>The player slept after completing three missions: Qi must have raised the rank and posted the letter.</summary>
+    private void VerifyStanding()
+    {
+        string flag = Prefix + "Rank_Regular";
+        string letter = Prefix + "Letter_Regular";
+        if (!Game1.player.mailReceived.Contains(flag))
+            throw new InvalidOperationException("three completed missions did not raise the Regular rank");
+        if (!Game1.player.mailbox.Contains(letter) && !Game1.player.mailForTomorrow.Contains(letter) && !Game1.player.mailReceived.Contains(letter))
+            throw new InvalidOperationException("the Regular letter was not delivered");
+        if (Game1.player.mailReceived.Contains(Prefix + "Rank_Partner"))
+            throw new InvalidOperationException("three missions raised Partner");
+        this.Monitor.Log("standing check passed: three missions made a Regular and Qi wrote", LogLevel.Info);
+    }
+
+    private void ResetStanding()
+    {
+        foreach (string rank in RankKeys)
+        {
+            Game1.player.mailReceived.Remove(Prefix + "Rank_" + rank);
+            Game1.player.mailReceived.Remove(Prefix + "Letter_" + rank);
+            Game1.player.mailbox.Remove(Prefix + "Letter_" + rank);
+            Game1.player.mailForTomorrow.Remove(Prefix + "Letter_" + rank);
+        }
+        foreach (string key in BaseMissions)
+            Game1.player.team.completedSpecialOrders.Remove(Prefix + key);
+    }
+
+    private void GrantRanks()
+    {
+        foreach (string rank in RankKeys)
+            Game1.player.mailReceived.Add(Prefix + "Rank_" + rank);
+        Game1.player.team.availableSpecialOrders.RemoveWhere(order => order.orderType.Value == "Qi");
+        Game1.player.team.acceptedSpecialOrderTypes.Remove("Qi");
+        Game1.player.team.availableSpecialOrders.Add(SpecialOrder.GetSpecialOrder(ContractLeftId, 303));
+        Game1.player.team.availableSpecialOrders.Add(SpecialOrder.GetSpecialOrder(ContractRightId, 404));
+        Game1.exitActiveMenu();
+    }
+
+    private void SetUiScale(float scale)
+    {
+        Game1.options.desiredUIScale = scale;
+        Game1.game1.refreshWindowSettings();
+    }
+
+    private void OpenLetter()
+    {
+        string key = Prefix + "Letter_Regular";
+        string text = Game1.content.Load<Dictionary<string, string>>("Data/Mail")[key];
+        Game1.activeClickableMenu = new LetterViewerMenu(text, key, false);
+    }
+
+    private void RequireShopStock(bool reserve)
+    {
+        if (Game1.activeClickableMenu is not ShopMenu shop)
+            throw new InvalidOperationException("the shop is not open");
+        int count = shop.forSale.Count(item => item.Name is "Omni Geode" or "Magic Rock Candy" or "Golden Walnut");
+        if (reserve && count != 3)
+            throw new InvalidOperationException($"the reserve stock is missing from the shop (found {count} of 3 probe items)");
+        if (!reserve && count != 0)
+            throw new InvalidOperationException("the reserve stock shows before any rank is reached");
     }
 
     private Microsoft.Xna.Framework.Point? viewOrigin;
@@ -296,7 +444,7 @@ public sealed class CaptureMod : Mod
                 string trade = stock?.TradeItem != null ? $" trade={stock.TradeItem}x{stock.TradeItemCount}" : "";
                 this.Monitor.Log($"  shop item {item.Name} price={stock?.Price}{trade}", LogLevel.Info);
             }
-            for (int i = 0; i < 30; i++)
+            for (int i = 0; i < 60; i++)
                 shop.receiveScrollWheelAction(-1);
             this.Monitor.Log($"shop scrolled to index={shop.currentItemIndex}", LogLevel.Info);
         }

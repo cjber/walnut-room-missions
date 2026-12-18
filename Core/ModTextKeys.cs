@@ -14,6 +14,8 @@ namespace WalnutRoomMissions
         public const string ConfigGemMultiplierTooltip = "config.gem_multiplier.tooltip";
         public const string ConfigItemRewardsName = "config.item_rewards.name";
         public const string ConfigItemRewardsTooltip = "config.item_rewards.tooltip";
+        public const string ConfigStandingName = "config.standing.name";
+        public const string ConfigStandingTooltip = "config.standing.tooltip";
         public const string ConfigShopLootName = "config.shop_loot.name";
         public const string ConfigShopLootTooltip = "config.shop_loot.tooltip";
 
@@ -27,6 +29,8 @@ namespace WalnutRoomMissions
             ConfigGemMultiplierTooltip,
             ConfigItemRewardsName,
             ConfigItemRewardsTooltip,
+            ConfigStandingName,
+            ConfigStandingTooltip,
             ConfigShopLootName,
             ConfigShopLootTooltip,
         };

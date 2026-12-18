@@ -24,12 +24,16 @@ namespace WalnutRoomMissions
 
             helper.Events.Content.AssetRequested += this.OnAssetRequested;
             helper.Events.GameLoop.GameLaunched += this.OnGameLaunched;
+            helper.Events.GameLoop.DayEnding += (_, _) => this.UpdateStanding();
             helper.ConsoleCommands.Add(
                 "walnut_missions",
                 helper.Translation.Get(ModTextKeys.CommandDescription),
                 (_, args) => this.OnCommand(args)
             );
         }
+
+        /// <summary>The missions the board may offer: the contracts only while standing is on.</summary>
+        private IEnumerable<MissionDef> ActiveMissions => this.config.QiStanding ? MissionCatalog.Every : MissionCatalog.All;
 
         private float Multiplier => RewardRules.NormalizeMultiplier(this.config.GemRewardMultiplier);
 
@@ -76,6 +80,16 @@ namespace WalnutRoomMissions
             );
             configMenu.AddBoolOption(
                 this.ModManifest,
+                () => this.config.QiStanding,
+                value =>
+                {
+                    this.config.QiStanding = value;
+                },
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigStandingName),
+                () => this.Helper.Translation.Get(ModTextKeys.ConfigStandingTooltip)
+            );
+            configMenu.AddBoolOption(
+                this.ModManifest,
                 () => this.config.AddShopLoot,
                 value =>
                 {
@@ -92,7 +106,9 @@ namespace WalnutRoomMissions
                 e.Edit(asset => this.EditOrders(asset.AsDictionary<string, SpecialOrderData>().Data), AssetEditPriority.Late);
             else if (e.NameWithoutLocale.IsEquivalentTo("Strings/SpecialOrderStrings"))
                 e.Edit(asset => this.EditStrings(asset.AsDictionary<string, string>().Data), AssetEditPriority.Late);
-            else if (e.NameWithoutLocale.IsEquivalentTo("Data/Shops") && this.config.AddShopLoot)
+            else if (e.NameWithoutLocale.IsEquivalentTo("Data/Mail") && this.config.QiStanding)
+                e.Edit(asset => this.EditMail(asset.AsDictionary<string, string>().Data), AssetEditPriority.Late);
+            else if (e.NameWithoutLocale.IsEquivalentTo("Data/Shops"))
                 e.Edit(asset => this.EditShop(asset.AsDictionary<string, ShopData>().Data), AssetEditPriority.Late);
         }
 
@@ -100,7 +116,7 @@ namespace WalnutRoomMissions
         {
             if (this.config.AddMissions)
             {
-                foreach (MissionDef mission in MissionCatalog.All)
+                foreach (MissionDef mission in this.ActiveMissions)
                     orders[mission.OrderId] = this.BuildOrder(mission);
             }
 
@@ -152,7 +168,7 @@ namespace WalnutRoomMissions
                 Duration = Enum.Parse<QuestDuration>(mission.Duration),
                 Repeatable = true,
                 RequiredTags = mission.RequiredTags,
-                Condition = "",
+                Condition = mission.Condition,
                 OrderType = MissionCatalog.QiOrderType,
                 SpecialRule = "",
                 Text = mission.OrderText(includeItemReward),
@@ -169,8 +185,34 @@ namespace WalnutRoomMissions
 
         private void EditStrings(IDictionary<string, string> strings)
         {
-            foreach (string key in MissionCatalog.All.SelectMany(mission => mission.StringKeys))
+            foreach (string key in MissionCatalog.Every.SelectMany(mission => mission.StringKeys))
                 strings[key] = this.Helper.Translation.Get(key);
+        }
+
+        private void EditMail(IDictionary<string, string> mail)
+        {
+            foreach (StandingRank rank in QiStanding.Ranks)
+            {
+                if (!ItemRegistry.Exists("(O)" + rank.Gift.ItemId))
+                    this.Monitor.LogOnce($"Gift '(O){rank.Gift.ItemId}' for rank {rank.Key} does not exist; its letter has no gift.", LogLevel.Warn);
+                else
+                    mail[rank.LetterKey] = rank.MailText(this.Helper.Translation.Get(rank.LetterTextKey), this.Helper.Translation.Get(rank.NameKey));
+            }
+        }
+
+        /// <summary>Raise the player's rank to match the missions completed, and have Qi write for each new one.</summary>
+        private void UpdateStanding()
+        {
+            if (!this.config.QiStanding || !Context.IsWorldReady)
+                return;
+
+            int completed = QiStanding.CountMissions(Game1.player.team.completedSpecialOrders);
+            foreach (StandingRank rank in QiStanding.Reached(completed).Where(rank => !Game1.player.mailReceived.Contains(rank.FlagKey)))
+            {
+                Game1.player.mailReceived.Add(rank.FlagKey);
+                Game1.player.mailForTomorrow.Add(rank.LetterKey);
+                this.Monitor.Log($"Mr. Qi now regards you as a {this.Helper.Translation.Get(rank.NameKey)} ({completed} missions completed).", LogLevel.Info);
+            }
         }
 
         private void EditShop(IDictionary<string, ShopData> shops)
@@ -184,7 +226,7 @@ namespace WalnutRoomMissions
             shop.Items ??= new List<ShopItemData>();
             ShopEditPlan plan = ShopEditRules.Plan(
                 shop.Items.Select(item => new ShopEntry(item.Id, item.ItemId, item.TradeItemId)),
-                ShopLoot.All
+                this.ActiveShopOffers
             );
 
             var removeIds = plan.RemoveIds.ToHashSet(StringComparer.Ordinal);
@@ -205,7 +247,21 @@ namespace WalnutRoomMissions
                     TradeItemId = ShopLoot.QiGemItemId,
                     TradeItemAmount = offer.GemCost,
                     Price = 0,
+                    Condition = offer.Condition,
                 });
+            }
+        }
+
+        private IEnumerable<ShopOffer> ActiveShopOffers
+        {
+            get
+            {
+                if (this.config.AddShopLoot)
+                    foreach (ShopOffer offer in ShopLoot.All)
+                        yield return offer;
+                if (this.config.QiStanding)
+                    foreach (ShopOffer offer in ShopLoot.Reserve)
+                        yield return offer;
             }
         }
 
@@ -238,19 +294,33 @@ namespace WalnutRoomMissions
             this.Helper.GameContent.InvalidateCache("Data/SpecialOrders");
             this.Helper.GameContent.InvalidateCache("Strings/SpecialOrderStrings");
             this.Helper.GameContent.InvalidateCache("Data/Shops");
+            this.Helper.GameContent.InvalidateCache("Data/Mail");
+        }
+
+        private void LogStanding()
+        {
+            int completed = QiStanding.CountMissions(Game1.player.team.completedSpecialOrders);
+            StandingRank? current = QiStanding.Reached(completed).LastOrDefault();
+            StandingRank? next = QiStanding.Next(completed);
+            string rank = current is null ? "none yet" : this.Helper.Translation.Get(current.NameKey);
+            string more = next is null ? "the top rank" : $"{next.MissionsRequired - completed} more for {this.Helper.Translation.Get(next.NameKey)}";
+            this.Monitor.Log($"Qi's standing: {rank}, {completed} of {MissionCatalog.All.Count} missions completed, {more}.", LogLevel.Info);
         }
 
         private void LogStatus()
         {
-            this.Monitor.Log($"Qi Gem reward multiplier: {this.Multiplier}x. Missions added: {this.config.AddMissions}. Item rewards: {this.config.ItemRewards}. Shop loot: {this.config.AddShopLoot}.", LogLevel.Info);
+            this.Monitor.Log($"Qi Gem reward multiplier: {this.Multiplier}x. Missions added: {this.config.AddMissions}. Item rewards: {this.config.ItemRewards}. Qi's standing: {this.config.QiStanding}. Shop loot: {this.config.AddShopLoot}.", LogLevel.Info);
             if (this.config.AddMissions)
             {
-                foreach (MissionDef mission in MissionCatalog.All)
+                foreach (MissionDef mission in this.ActiveMissions)
                 {
                     string item = this.config.ItemRewards ? $" + {mission.Item.Amount}x {ItemRegistry.GetDataOrErrorItem("(O)" + mission.Item.ItemId).DisplayName}" : "";
-                    this.Monitor.Log($"  {this.Helper.Translation.Get(mission.NameKey)}: {RewardRules.ScaleGems(mission.Gems, this.Multiplier)} Qi Gems{item} ({mission.Duration})", LogLevel.Info);
+                    this.Monitor.Log($"  {this.Helper.Translation.Get(mission.NameKey)}: {RewardRules.ScaleGems(mission.Gems, this.Multiplier)} Qi Gems{item} ({mission.Duration}){(mission.RequiredRank > 0 ? $", needs {this.Helper.Translation.Get(QiStanding.ByNumber(mission.RequiredRank).NameKey)} standing" : "")}", LogLevel.Info);
                 }
             }
+
+            if (this.config.QiStanding && Context.IsWorldReady)
+                this.LogStanding();
 
             if (!Context.IsWorldReady)
                 return;

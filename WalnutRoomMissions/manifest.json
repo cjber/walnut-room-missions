@@ -2,7 +2,7 @@
   "Name": "Walnut Room Missions",
   "Author": "cjber",
   "Version": "1.0.0",
-  "Description": "Adds new Mr. Qi missions to the Walnut Room board, raises their Qi Gem rewards and adds high-value loot to Qi's shop.",
+  "Description": "Adds new Mr. Qi missions to the Walnut Room board, a standing that unlocks contracts, letters and reserve shop stock, higher Qi Gem rewards and high-value shop loot.",
   "UniqueID": "cjber.WalnutRoomMissions",
   "EntryDll": "WalnutRoomMissions.dll",
   "MinimumApiVersion": "4.5.2",

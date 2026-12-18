@@ -21,16 +21,21 @@ namespace WalnutRoomMissions
     /// <param name="Gems">Base Qi Gem reward before the reward multiplier.</param>
     /// <param name="Item">Extra item reward.</param>
     /// <param name="Objectives">Objectives, all required.</param>
+    /// <param name="RequiredRank">The standing rank the player needs before the board offers it; 0 for none.</param>
     public sealed record MissionDef(
         string Key,
         string Duration,
         string RequiredTags,
         int Gems,
         RewardItem Item,
-        IReadOnlyList<ObjectiveDef> Objectives)
+        IReadOnlyList<ObjectiveDef> Objectives,
+        int RequiredRank = 0)
     {
         /// <summary>The <c>Data/SpecialOrders</c> key.</summary>
         public string OrderId => MissionCatalog.Prefix + this.Key;
+
+        /// <summary>The game state query that gates the board offer, empty when any player may be offered it.</summary>
+        public string Condition => this.RequiredRank > 0 ? QiStanding.ByNumber(this.RequiredRank).Condition : "";
 
         /// <summary>The <c>Strings/SpecialOrderStrings</c> key for the board title.</summary>
         public string NameKey => $"{this.OrderId}_Name";
@@ -80,11 +85,14 @@ namespace WalnutRoomMissions
             ["AcceptedContextTags"] = tags,
         };
 
+        private const string VolcanoMonsters = "Magma,Lava Lurk,Hot Head,Dwarvish Sentry";
+
+        /// <summary>The twelve missions anyone can be offered; completing them raises Qi's regard.</summary>
         public static readonly IReadOnlyList<MissionDef> All = new[]
         {
             new MissionDef("VolcanicPurge", "Week", "", 30, new RewardItem("74", 1), new[]
             {
-                new ObjectiveDef("Slay", 150, new Dictionary<string, string> { ["TargetName"] = "Magma,Lava Lurk,Hot Head,Dwarvish Sentry" }),
+                new ObjectiveDef("Slay", 150, new Dictionary<string, string> { ["TargetName"] = VolcanoMonsters }),
             }),
             new MissionDef("IridiumHarvest", "Week", "", 30, new RewardItem("918", 20), new[]
             {
@@ -133,5 +141,28 @@ namespace WalnutRoomMissions
                 new ObjectiveDef("Collect", 20, Tags("id_o_928")),
             }),
         };
+
+        /// <summary>The contracts Qi offers once a rank is reached, one per rank: longer, with several objectives and richer rewards.</summary>
+        public static readonly IReadOnlyList<MissionDef> Contracts = new[]
+        {
+            new MissionDef("SlayerContract", "TwoWeeks", "", 80, new RewardItem("288", 20), new[]
+            {
+                new ObjectiveDef("Slay", 300, new Dictionary<string, string> { ["TargetName"] = VolcanoMonsters }),
+                new ObjectiveDef("ReachMineFloor", 250, new Dictionary<string, string> { ["SkullCave"] = "true" }),
+            }, RequiredRank: 1),
+            new MissionDef("GrowerContract", "TwoWeeks", "", 90, new RewardItem("337", 25), new[]
+            {
+                new ObjectiveDef("Ship", 400, Tags("quality_iridium,category_vegetable/category_fruits")),
+                new ObjectiveDef("Ship", 200, Tags("category_artisan_goods")),
+            }, RequiredRank: 2),
+            new MissionDef("CollectorContract", "Month", "", 120, new RewardItem("74", 3), new[]
+            {
+                new ObjectiveDef("Collect", 30, Tags("id_o_72")),
+                new ObjectiveDef("Collect", 3, Tags("id_o_74")),
+            }, RequiredRank: 3),
+        };
+
+        /// <summary>Every mission and contract, in board order.</summary>
+        public static IEnumerable<MissionDef> Every => All.Concat(Contracts);
     }
 }

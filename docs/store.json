@@ -1,6 +1,6 @@
 {
   "name": "Walnut Room Missions",
-  "summary": "Adds twelve new Mr. Qi missions, higher Qi Gem rewards and high-value shop loot to the Walnut Room on Ginger Island.",
+  "summary": "Adds twelve new Mr. Qi missions to the Walnut Room, plus a standing that unlocks rank letters, three contracts and reserve shop stock.",
   "categories": [
     "Gameplay",
     "Quests"
@@ -12,7 +12,7 @@
     {
       "file": "docs/screenshots/qi-board.png",
       "title": "Take on Mr. Qi's new missions from the Walnut Room board",
-      "description": "Qi's board offering two of the new missions: Dragon's Hoard for 60 Qi Gems and Serpent Hunt for 45. The board rolls two missions each week."
+      "description": "Qi's board offering Dragon's Hoard for 60 Qi Gems and Serpent Hunt for 45, with the room around it. The board rolls two missions each week."
     },
     {
       "file": "docs/screenshots/qi-room.png",
@@ -20,9 +20,24 @@
       "description": "The Walnut Room with the player at Mr. Qi's mission board, its new-mission marker lit, and Mr. Qi at his desk."
     },
     {
+      "file": "docs/screenshots/qi-contracts.png",
+      "title": "Contracts for ranked players",
+      "description": "Slayer's Contract and Grower's Contract on the board, paying 120 and 135 Qi Gems at the default 1.5x multiplier, each open for 14 days."
+    },
+    {
+      "file": "docs/screenshots/qi-letter.png",
+      "title": "Mr. Qi writes when your standing rises",
+      "description": "Mr. Qi's letter on reaching Qi's Regular, with five Mega Bombs enclosed."
+    },
+    {
       "file": "docs/screenshots/qi-shop.png",
       "title": "Qi's Gem shop",
       "description": "New items in Qi's Gem shop: Golden Mystery Box for 10 Qi Gems, Treasure Totem for 8, Iridium Sprinkler for 6 and Radioactive Bar for 5."
+    },
+    {
+      "file": "docs/screenshots/qi-reserve.png",
+      "title": "Reserve stock for ranked players",
+      "description": "The reserve stock at Qi's Insider: Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Walnut for 50."
     }
   ]
 }
