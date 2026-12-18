@@ -7,7 +7,11 @@ Walnut Room Missions adds twelve new Mr. Qi missions, higher Qi Gem rewards and 
 
 ![Qi's special orders board in the Walnut Room offering Dragon's Hoard for 60 Qi Gems and Serpent Hunt for 45](docs/screenshots/qi-board.png)
 
-*Qi's board offering Dragon's Hoard (60 Qi Gems and three Magic Rock Candies) and Serpent Hunt (45 Qi Gems and 10 Mega Bombs). The board was set to these two for the capture; in normal play it rolls two Qi missions each week.*
+*Take on Mr. Qi's new missions from the Walnut Room board. Dragon's Hoard pays 60 Qi Gems and three Magic Rock Candies, and Serpent Hunt pays 45 Qi Gems and 10 Mega Bombs. The board was set to these two for the capture; in normal play it rolls two Qi missions each week.*
+
+![Mr. Qi's mission board in the Walnut Room](docs/screenshots/qi-room.png)
+
+*The Walnut Room with the player at Mr. Qi's mission board, its new-mission marker lit, and Mr. Qi at his desk.*
 
 ## Install
 
@@ -76,10 +80,6 @@ Run `walnut_missions` in the SMAPI console to list the missions with their curre
 
 If [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) is installed, the four options appear in its menu and changes apply without restarting. Without it, edit `config.json` and run `walnut_missions reload`. Out-of-range or non-numeric multipliers are clamped to the allowed range and saved back.
 
-![The Walnut Room Missions page in Generic Mod Config Menu with Add missions, Qi Gem multiplier 1.5x, Item rewards and Shop loot](docs/screenshots/gmcm-settings.png)
-
-*The Walnut Room Missions page in Generic Mod Config Menu, with Add missions on, Qi Gem multiplier at 1.5x, Item rewards on and Shop loot on.*
-
 Reward changes apply to new missions the board offers; a mission already on the board or accepted keeps the reward it was offered with. Shop loot changes apply the next time you open Qi's shop.
 
 ## Compatibility
@@ -99,7 +99,7 @@ SKIP_MOD_BUILD=1 scripts/gate.sh # tests only, no game needed
 
 The missions are regular `Qi` special orders added to `Data/SpecialOrders`, built from the game's objective types (slay, ship, fish, donate, reach floor, collect). Rewards use the game's Qi Gem and object rewards. Shop loot is added to the `QiGemShop` entry in `Data/Shops`. Mission text lives in `WalnutRoomMissions/i18n/default.json`.
 
-`scripts/capture.sh` loads a test save in the real game on Xvfb, builds every mission through the game's own special order code and fails if any title, description or objective line is unresolved, an item ID does not exist or a reward is missing. It then rewrites `docs/screenshots/`. `python3 scripts/icon.py` redraws `media/icon-400.png` from its pixel grid.
+`scripts/capture.sh` starts a new game in the real game on Xvfb, builds every mission through the game's own special order code and fails if any title, description or objective line is unresolved, an item ID does not exist or a reward is missing. It then rewrites `docs/screenshots/`. `python3 scripts/icon.py` redraws `media/icon-400.png` from its pixel grid.
 
 See [THIRD_PARTY.md](THIRD_PARTY.md) for credits and licences.
 

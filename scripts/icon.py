@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw media/icon-400.png from the hand-placed 25x25 pixel grid below, scaled 16x with nearest neighbour."""
+"""Draw media/icon-400.png: one Qi Gem, hand-placed on the 25x25 pixel grid below and scaled 16x with nearest neighbour."""
 from pathlib import Path
 
 from PIL import Image
@@ -12,10 +12,6 @@ PALETTE = {
     "m": (163, 92, 240),   # gem mid facet
     "d": (109, 43, 191),   # gem dark facet
     "k": (74, 22, 138),    # gem girdle
-    "O": (90, 52, 16),     # walnut outline
-    "G": (255, 227, 138),  # walnut highlight
-    "g": (240, 183, 47),   # walnut gold
-    "b": (196, 127, 26),   # walnut shadow
 }
 
 GEM = [
@@ -37,32 +33,16 @@ GEM = [
     "o",
 ]
 
-WALNUT = [
-    "..OOOOO..",
-    ".OGGObgO.",
-    "OGgbgOgbO",
-    "OGggbObgO",
-    "OgbggOgbO",
-    "OggbgObgO",
-    "ObgbgOgbO",
-    ".ObbbObO.",
-    "..OOOOO..",
-]
-
 SIZE, SCALE = 25, 16
 
 
 def main() -> None:
     grid = [["."] * SIZE for _ in range(SIZE)]
-    # Each gem row is centred on column 11, starting at row 2.
+    # Each gem row is centred on column 12, starting at row 4.
     for y, row in enumerate(GEM):
-        x0 = 11 - len(row) // 2
+        x0 = 12 - len(row) // 2
         for x, ch in enumerate(row):
-            grid[2 + y][x0 + x] = ch
-    for y, row in enumerate(WALNUT):
-        for x, ch in enumerate(row):
-            if ch != ".":
-                grid[15 + y][15 + x] = ch
+            grid[4 + y][x0 + x] = ch
 
     image = Image.new("RGB", (SIZE, SIZE))
     image.putdata([PALETTE[ch] for row in grid for ch in row])

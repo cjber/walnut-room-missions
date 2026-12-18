@@ -114,7 +114,6 @@ public class MissionCatalogTests
         {
             string[] tags = mission.RequiredTags.Split(',').Select(tag => tag.Trim()).ToArray();
             Assert.Contains("!dropbox_QiChallengeBox", tags);
-            Assert.Contains("island", tags);
             foreach (ObjectiveDef objective in mission.Objectives.Where(o => o.Type == "Donate"))
             {
                 Assert.Equal("QiChallengeBox", objective.Data["DropBox"]);
@@ -124,13 +123,11 @@ public class MissionCatalogTests
     }
 
     [Fact]
-    public void EveryMissionIsAnIslandOrder()
+    public void NoMissionUsesTheIslandTag()
     {
+        // The board paints the island order paper over Qi's dark board for any tag containing "island", which hides the white text.
         foreach (MissionDef mission in MissionCatalog.All)
-        {
-            string[] tags = mission.RequiredTags.Split(',').Select(tag => tag.Trim()).ToArray();
-            Assert.Contains("island", tags);
-        }
+            Assert.DoesNotContain("island", mission.RequiredTags);
     }
 
     [Fact]

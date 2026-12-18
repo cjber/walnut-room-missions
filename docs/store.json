@@ -1,6 +1,28 @@
 {
   "name": "Walnut Room Missions",
   "summary": "Adds twelve new Mr. Qi missions, higher Qi Gem rewards and high-value shop loot to the Walnut Room on Ginger Island.",
-  "categories": ["Gameplay", "Quests"],
-  "game_versions": ["1.6.15"]
+  "categories": [
+    "Gameplay",
+    "Quests"
+  ],
+  "game_versions": [
+    "1.6.15"
+  ],
+  "gallery": [
+    {
+      "file": "docs/screenshots/qi-board.png",
+      "title": "Take on Mr. Qi's new missions from the Walnut Room board",
+      "description": "Qi's board offering two of the new missions: Dragon's Hoard for 60 Qi Gems and Serpent Hunt for 45. The board rolls two missions each week."
+    },
+    {
+      "file": "docs/screenshots/qi-room.png",
+      "title": "Mr. Qi's mission board in the Walnut Room",
+      "description": "The Walnut Room with the player at Mr. Qi's mission board, its new-mission marker lit, and Mr. Qi at his desk."
+    },
+    {
+      "file": "docs/screenshots/qi-shop.png",
+      "title": "Qi's Gem shop",
+      "description": "New items in Qi's Gem shop: Golden Mystery Box for 10 Qi Gems, Treasure Totem for 8, Iridium Sprinkler for 6 and Radioactive Bar for 5."
+    }
+  ]
 }

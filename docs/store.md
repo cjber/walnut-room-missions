@@ -6,7 +6,11 @@ For Stardew Valley 1.6.15 with SMAPI 4.5.2 or later.
 
 ![Qi's special orders board in the Walnut Room offering Dragon's Hoard for 60 Qi Gems and Serpent Hunt for 45](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-board.png)
 
-*Qi's board offering Dragon's Hoard (60 Qi Gems and three Magic Rock Candies) and Serpent Hunt (45 Qi Gems and 10 Mega Bombs). The board was set to these two for the capture; in normal play it rolls two Qi missions each week.*
+*Take on Mr. Qi's new missions from the Walnut Room board. Dragon's Hoard pays 60 Qi Gems and three Magic Rock Candies, and Serpent Hunt pays 45 Qi Gems and 10 Mega Bombs. The board was set to these two for the capture; in normal play it rolls two Qi missions each week.*
+
+![Mr. Qi's mission board in the Walnut Room](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-room.png)
+
+*The Walnut Room with the player at Mr. Qi's mission board, its new-mission marker lit, and Mr. Qi at his desk.*
 
 ## New missions
 
@@ -51,10 +55,6 @@ If Generic Mod Config Menu is installed, the four options appear in its menu and
 - `GemRewardMultiplier` (default `1.5`): Qi Gem multiplier for every Walnut Room mission, 0 to 10. Rewards never drop below 1 gem.
 - `ItemRewards` (default `true`): give the item reward on top of Qi Gems.
 - `AddShopLoot` (default `true`): add the extra loot to Qi's shop.
-
-![The Walnut Room Missions page in Generic Mod Config Menu with Add missions, Qi Gem multiplier 1.5x, Item rewards and Shop loot](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/gmcm-settings.png)
-
-*The Walnut Room Missions page in Generic Mod Config Menu, with Add missions on, Qi Gem multiplier at 1.5x, Item rewards on and Shop loot on.*
 
 Reward changes apply to new missions the board offers; a mission already on the board or accepted keeps the reward it was offered with. Shop loot changes apply the next time you open Qi's shop.
 

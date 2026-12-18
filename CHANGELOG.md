@@ -15,13 +15,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- New icon: a hand-drawn Qi Gem and Golden Walnut.
+- New icon: a single hand-drawn Qi Gem.
 - Tropical Angler's board text uses British spelling.
 - Raised the minimum SMAPI version to 4.5.2.
 
 ### Fixed
 
-- Missions are marked as island orders so Qi's board styles them correctly and only offers them after the island is unlocked.
 - The extra shop offers skip an item another mod already sells for Qi Gems instead of listing it twice.
 - Mission text stays available when the new missions are turned off while one of them is still active.
 - Out-of-range or non-numeric reward multipliers are clamped safely and saved back to `config.json`.

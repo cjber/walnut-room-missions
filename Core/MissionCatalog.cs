@@ -17,7 +17,7 @@ namespace WalnutRoomMissions
     /// <summary>A Walnut Room mission added to the Qi special orders board.</summary>
     /// <param name="Key">Short mission key; the order ID and string keys are derived from it.</param>
     /// <param name="Duration">A vanilla <c>QuestDuration</c> name.</param>
-    /// <param name="RequiredTags">Vanilla special order tags that must match for the board to offer it.</param>
+    /// <param name="RequiredTags">Vanilla special order tags that must match for the board to offer it. Never <c>island</c>: the board draws the island order paper under any tag containing it, over Qi's dark board.</param>
     /// <param name="Gems">Base Qi Gem reward before the reward multiplier.</param>
     /// <param name="Item">Extra item reward.</param>
     /// <param name="Objectives">Objectives, all required.</param>
@@ -58,7 +58,6 @@ namespace WalnutRoomMissions
     {
         public const string Prefix = "cjber.WalnutRoomMissions_";
         public const string QiOrderType = "Qi";
-        public const string IslandTag = "island";
         public const string QiDropBox = "QiChallengeBox";
         public const string QiDropBoxLocation = "QiNutRoom";
 
@@ -83,53 +82,53 @@ namespace WalnutRoomMissions
 
         public static readonly IReadOnlyList<MissionDef> All = new[]
         {
-            new MissionDef("VolcanicPurge", "Week", IslandTag, 30, new RewardItem("74", 1), new[]
+            new MissionDef("VolcanicPurge", "Week", "", 30, new RewardItem("74", 1), new[]
             {
                 new ObjectiveDef("Slay", 150, new Dictionary<string, string> { ["TargetName"] = "Magma,Lava Lurk,Hot Head,Dwarvish Sentry" }),
             }),
-            new MissionDef("IridiumHarvest", "Week", IslandTag, 30, new RewardItem("918", 20), new[]
+            new MissionDef("IridiumHarvest", "Week", "", 30, new RewardItem("918", 20), new[]
             {
                 new ObjectiveDef("Ship", 300, Tags("quality_iridium,category_vegetable/category_fruits")),
             }),
-            new MissionDef("TropicalAngler", "Week", IslandTag, 25, new RewardItem("GoldenMysteryBox", 2), new[]
+            new MissionDef("TropicalAngler", "Week", "", 25, new RewardItem("GoldenMysteryBox", 2), new[]
             {
                 new ObjectiveDef("Fish", 30, Tags("id_o_836/id_o_837/id_o_838")),
             }),
-            new MissionDef("ArtisanEmpire", "Week", IslandTag, 40, new RewardItem("337", 10), new[]
+            new MissionDef("ArtisanEmpire", "Week", "", 40, new RewardItem("337", 10), new[]
             {
                 new ObjectiveDef("Ship", 250000, new Dictionary<string, string> { ["AcceptedContextTags"] = "category_artisan_goods", ["UseShipmentValue"] = "true" }),
             }),
-            new MissionDef("FossilDig", "TwoWeeks", IslandTag + ",!dropbox_" + QiDropBox, 35, new RewardItem("TreasureTotem", 3), new[]
+            new MissionDef("FossilDig", "TwoWeeks", "!dropbox_" + QiDropBox, 35, new RewardItem("TreasureTotem", 3), new[]
             {
                 new ObjectiveDef("Donate", 100, Donate("id_o_881")),
                 new ObjectiveDef("Donate", 50, Donate("id_o_848")),
             }),
-            new MissionDef("DeepDive", "Week", IslandTag, 50, new RewardItem("74", 2), new[]
+            new MissionDef("DeepDive", "Week", "", 50, new RewardItem("74", 2), new[]
             {
                 new ObjectiveDef("ReachMineFloor", 200, new Dictionary<string, string> { ["SkullCave"] = "true" }),
             }),
-            new MissionDef("DiamondRush", "Week", IslandTag, 25, new RewardItem("74", 1), new[]
+            new MissionDef("DiamondRush", "Week", "", 25, new RewardItem("74", 1), new[]
             {
                 new ObjectiveDef("Collect", 15, Tags("id_o_72")),
             }),
-            new MissionDef("IslandFeast", "Week", IslandTag, 20, new RewardItem("GoldenAnimalCracker", 1), new[]
+            new MissionDef("IslandFeast", "Week", "", 20, new RewardItem("GoldenAnimalCracker", 1), new[]
             {
                 new ObjectiveDef("Ship", 100, Tags("category_cooking")),
             }),
-            new MissionDef("IslandOrchard", "Week", IslandTag, 30, new RewardItem("919", 20), new[]
+            new MissionDef("IslandOrchard", "Week", "", 30, new RewardItem("919", 20), new[]
             {
                 new ObjectiveDef("Ship", 300, Tags("id_o_91/id_o_832/id_o_834")),
             }),
-            new MissionDef("DragonHoard", "TwoWeeks", IslandTag + ",!dropbox_" + QiDropBox, 40, new RewardItem("279", 3), new[]
+            new MissionDef("DragonHoard", "TwoWeeks", "!dropbox_" + QiDropBox, 40, new RewardItem("279", 3), new[]
             {
                 new ObjectiveDef("Donate", 10, Donate("id_o_852")),
                 new ObjectiveDef("Donate", 20, Donate("id_o_851")),
             }),
-            new MissionDef("SerpentHunt", "Week", IslandTag, 30, new RewardItem("288", 10), new[]
+            new MissionDef("SerpentHunt", "Week", "", 30, new RewardItem("288", 10), new[]
             {
                 new ObjectiveDef("Slay", 150, new Dictionary<string, string> { ["TargetName"] = "Serpent" }),
             }),
-            new MissionDef("GoldenClutch", "Week", IslandTag, 35, new RewardItem("74", 1), new[]
+            new MissionDef("GoldenClutch", "Week", "", 35, new RewardItem("74", 1), new[]
             {
                 new ObjectiveDef("Collect", 20, Tags("id_o_928")),
             }),
