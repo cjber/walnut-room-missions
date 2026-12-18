@@ -3,15 +3,15 @@
   "standard": "mod-look/1",
   "input_digest": "a74d52dfe512f2db7809ffffd636fe42218f64b87255038ca3cc8fe3090e3e6b",
   "digest_scheme": 3,
-  "source_commit": "158a253398d2305a6627a71511da3575285fd48c",
+  "source_commit": "629fb490a3b838fe175aef0c8d024e6e1d5a8401",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T21:55:43Z"
+    "finished_at": "2026-12-18T23:24:15Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T21:55:43Z",
+    "reviewed_at": "2026-12-18T23:24:32Z",
     "coverage": {
       "verdict": "pass",
       "note": "Shots show the missions board, standing letter, contracts, shop and reserve stock."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/qi-board.png",
       "kind": "capture",
-      "sha256": "880b616ac195bf54419ba4eb821784d1b0cfb3763682eb8d32787acfeef180f8",
+      "sha256": "30ae369623ac5f343db323b3df34171407d286df15db311bf99454105431cec9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/qi-contracts.png",
       "kind": "capture",
-      "sha256": "7767a050b85bcae04c1e43d098d28db8b64edbaffbd0790755c07e302f0de0a4",
+      "sha256": "f622a633627fe74348c162a2eef1f0c8746e5a6b1470d9dbe42ff5a137213ef7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/qi-reserve.png",
       "kind": "capture",
-      "sha256": "b211aed1aa38e2710b2304292d674b163a11c3ec0838fa355fe44217aaa1dc5c",
+      "sha256": "4c9dcad7110be9192c59c47431f9f8ca4465a97e8a7610d3aab1345dc092f3e9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/qi-room.png",
       "kind": "capture",
-      "sha256": "262ad9ebc525b45013858e7846b4ceff426fe4473de06c1cd1e4b63ebfbb0dcd",
+      "sha256": "6e081cabccad9f602ed8454931d5cf2da83a2ddc4d12cc673aeb0ca56177e72a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/qi-shop.png",
       "kind": "capture",
-      "sha256": "053f10621180a1eb279b34ff3250ebb97cf148148bf0a4fd6701916726e7913a",
+      "sha256": "d5326f91bb4e99e83518a67edadb83c74af9190906a77f29d4771f3afd1e06cf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
