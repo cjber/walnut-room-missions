@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "6b86240016d6026f86f1addc0538f08864a664a839f50a9b5d2622f3a1e446d1",
+  "input_digest": "a74d52dfe512f2db7809ffffd636fe42218f64b87255038ca3cc8fe3090e3e6b",
   "digest_scheme": 3,
-  "source_commit": "ada9285eda85d13232d604b16c4e0adbc571d556",
+  "source_commit": "158a253398d2305a6627a71511da3575285fd48c",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T21:46:49Z"
+    "finished_at": "2026-12-18T21:55:43Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T21:47:00Z",
+    "reviewed_at": "2026-12-18T21:55:43Z",
     "coverage": {
       "verdict": "pass",
       "note": "Shots show the missions board, standing letter, contracts, shop and reserve stock."
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/qi-contracts.png",
       "kind": "capture",
-      "sha256": "6e95330ee5918c7540fc61da7e45ef650cd73e981214e4a930670efa475b0d92",
+      "sha256": "7767a050b85bcae04c1e43d098d28db8b64edbaffbd0790755c07e302f0de0a4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/qi-letter.png",
       "kind": "capture",
-      "sha256": "10c8305c60477486c5ac5d679d2efe99a3e2d2e96d10f546255c5b21901517ed",
+      "sha256": "f56a2458445fd2459f341cf12764d2d77ab4f21d362e964fa52060b80a64d273",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/qi-reserve.png",
       "kind": "capture",
-      "sha256": "e2bae78db536e54e7c0d1fa426ae4b641d1a4b038ce23955be1f4c46dde7fb0c",
+      "sha256": "b211aed1aa38e2710b2304292d674b163a11c3ec0838fa355fe44217aaa1dc5c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/qi-shop.png",
       "kind": "capture",
-      "sha256": "7c2ba899ac62d5f4f8f1d0d329c520b4eb5c9daa1cc065f7da9c89be40c1453f",
+      "sha256": "053f10621180a1eb279b34ff3250ebb97cf148148bf0a4fd6701916726e7913a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
