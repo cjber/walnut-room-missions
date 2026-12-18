@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - Qi's standing: finishing 3, 6 and 9 of the new missions makes you Qi's Regular, Partner and Insider. Each rank brings a letter from Mr. Qi with a gift, a contract on the board and reserve stock in his shop.
