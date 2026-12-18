@@ -1,20 +1,16 @@
-# Walnut Room Missions
+[![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/walnut-room-missions) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-Adds twelve new Mr. Qi missions, higher Qi Gem rewards and high-value shop loot to the Walnut Room on Ginger Island.
+Adds twelve new Mr. Qi missions to the Walnut Room on Ginger Island, and a standing that Qi raises as you finish them: letters with gifts, harder contracts on the board and reserve stock in his shop. Check Qi's special orders board each week.
 
-For Stardew Valley 1.6.15 with SMAPI 4.5.2 or later.
+![Qi's board in the Walnut Room offering Dragon's Hoard for 60 Qi Gems and Serpent Hunt for 45, with the room around it](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-board.png)
 
-![Qi's special orders board in the Walnut Room offering Dragon's Hoard for 60 Qi Gems and Serpent Hunt for 45](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-board.png)
+## Twelve new missions
 
-*Take on Mr. Qi's new missions from the Walnut Room board. Dragon's Hoard pays 60 Qi Gems and three Magic Rock Candies, and Serpent Hunt pays 45 Qi Gems and 10 Mega Bombs. The board was set to these two for the capture; in normal play it rolls two Qi missions each week.*
+The new missions join Qi's own challenges in the weekly rotation of the board, and none of them repeats one. Each pays Qi Gems and an item, and the board names the item in the description.
 
 ![Mr. Qi's mission board in the Walnut Room](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-room.png)
 
-*The Walnut Room with the player at Mr. Qi's mission board, its new-mission marker lit, and Mr. Qi at his desk.*
-
-## New missions
-
-The new missions join Qi's own challenges in the weekly rotation of the Walnut Room board, and none of them repeats one:
+The Walnut Room with the player at Mr. Qi's mission board, its new-mission marker lit, and Mr. Qi at his desk.
 
 - **Volcanic Purge**: slay 150 volcano monsters in a week. 30 Qi Gems + Prismatic Shard.
 - **Iridium Harvest**: ship 300 iridium-quality fruits or vegetables in a week. 30 Qi Gems + 20 Hyper Speed-Gro.
@@ -29,43 +25,62 @@ The new missions join Qi's own challenges in the weekly rotation of the Walnut R
 - **Serpent Hunt**: slay 150 Serpents or Royal Serpents in a week. 30 Qi Gems + 10 Mega Bombs.
 - **Golden Clutch**: collect 20 Golden Eggs in a week. 35 Qi Gems + Prismatic Shard.
 
-## Stronger rewards
+Every Walnut Room mission, Qi's own included, pays 1.5x Qi Gems by default.
 
-- Every Walnut Room mission, Qi's vanilla ones included, pays 1.5x Qi Gems by default.
-- The item reward is added to your inventory when the mission completes, and the mission description on the board names it while item rewards are on.
-- Qi's shop adds Prismatic Shards (40 gems), Golden Animal Crackers (30), Golden Mystery Boxes (10), Treasure Totems (8), Iridium Sprinklers (6) and Radioactive Bars (5).
+## Qi's standing
+
+Mr. Qi keeps count of the new missions you finish. Each counts once, for the whole farm team, and Qi checks the tally overnight. At 3 missions you are Qi's Regular, at 6 Qi's Partner and at 9 Qi's Insider. Each rank brings a letter with a gift the next morning, a contract on the board and reserve stock in his shop.
+
+![Mr. Qi's letter to a new Qi's Regular with five Mega Bombs enclosed](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-letter.png)
+
+Mr. Qi's letter on reaching Qi's Regular, with the gift of five Mega Bombs enclosed.
+
+Letter gifts are 5 Mega Bombs, 2 Magic Rock Candies and a Prismatic Shard. Qi's own challenges and the contracts do not count towards a rank, and ranks stay once earned.
+
+## Contracts
+
+Each rank opens one contract: Slayer's Contract at Regular, Grower's Contract at Partner and Collector's Contract at Insider. They ask for two things at once, run two weeks (a month for the Collector's) and pay more than any mission, from 80 to 120 Qi Gems before the multiplier plus 20 Mega Bombs, 25 Iridium Bars or 3 Prismatic Shards.
+
+![Qi's board offering Slayer's Contract for 120 Qi Gems and Grower's Contract for 135, both for 14 days](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-contracts.png)
+
+Slayer's Contract and Grower's Contract on the board, paying 120 and 135 Qi Gems at the default 1.5x multiplier, each open for 14 days. The board was set to these two for the capture.
+
+## Shop loot
+
+Qi's Walnut Room shop sells Prismatic Shards (40 Qi Gems), Golden Animal Crackers (30), Golden Mystery Boxes (10), Treasure Totems (8), Iridium Sprinklers (6) and Radioactive Bars (5) from the start.
 
 ![Qi's Gem shop listing Golden Mystery Box for 10 Qi Gems, Treasure Totem for 8, Iridium Sprinkler for 6 and Radioactive Bar for 5](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-shop.png)
 
-*The last four items in Qi's Gem shop: Golden Mystery Box for 10 Qi Gems, Treasure Totem for 8 Qi Gems, Iridium Sprinkler for 6 Qi Gems and Radioactive Bar for 5 Qi Gems.*
+The last four items of that stock: Golden Mystery Box for 10 Qi Gems, Treasure Totem for 8, Iridium Sprinkler for 6 and Radioactive Bar for 5.
 
-## Install
+Ranks add a reserve: Omni Geode (2) and Mega Bomb (3) for Regulars, Magic Rock Candy (20) and Iridium Bar (4) for Partners, and Golden Coconut (50) for Insiders.
 
-Requires Stardew Valley 1.6.15, SMAPI 4.5.2 or later, and access to the Walnut Room (100 Golden Walnuts found).
+![Qi's Gem shop listing Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Coconut for 50](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-reserve.png)
 
-1. Install [SMAPI](https://smapi.io).
-2. Unzip the mod into `Stardew Valley/Mods`.
-3. Launch the game through SMAPI and visit the special orders board in the Walnut Room.
+The reserve stock at Qi's Insider: Mega Bomb for 3 Qi Gems, Magic Rock Candy for 20, Iridium Bar for 4 and Golden Coconut for 50.
 
 ## Config
 
-If Generic Mod Config Menu is installed, the four options appear in its menu and changes apply without restarting. Otherwise edit `config.json` in the mod folder after the first launch:
+If Generic Mod Config Menu is installed, the five options appear in its menu and changes apply without restarting. Otherwise edit `config.json` in the mod folder after the first launch:
 
-- `AddMissions` (default `true`): add the new missions to Qi's board.
+- `AddMissions` (default `true`): add the new missions, and the contracts when `QiStanding` is on, to Qi's board.
 - `GemRewardMultiplier` (default `1.5`): Qi Gem multiplier for every Walnut Room mission, 0 to 10. Rewards never drop below 1 gem.
 - `ItemRewards` (default `true`): give the item reward on top of Qi Gems.
+- `QiStanding` (default `true`): rank letters, the three contracts and the reserve shop stock.
 - `AddShopLoot` (default `true`): add the extra loot to Qi's shop.
 
-Reward changes apply to new missions the board offers; a mission already on the board or accepted keeps the reward it was offered with. Shop loot changes apply the next time you open Qi's shop.
-
-## Console command
-
-`walnut_missions` lists the missions with their current rewards and what is on Qi's board right now. `walnut_missions reload` reloads `config.json` and refreshes the missions, item rewards and shop loot.
+Reward changes apply to new missions the board offers; a mission already on the board or accepted keeps the reward it was offered with. Run `walnut_missions` in the SMAPI console to see the missions, your rank and what is on the board, and `walnut_missions reload` to reload `config.json`.
 
 ## Compatibility
 
-Works in single player and multiplayer. In multiplayer, install it on the host and every player in the session, and keep the same config on each. The mod changes game data when it loads, adds no world objects and has no custom network code. Removing it leaves your saves loadable.
+Needs Stardew Valley 1.6.15, SMAPI 4.5.2 or later and access to the Walnut Room (100 Golden Walnuts found). Works in single player and multiplayer: install it on the host and every player, with the same config. Finished missions count for the whole team, each player earns their own letters and reserve stock, and the board offers a contract according to the host's rank. The mod adds no world objects, and removing it leaves your saves loadable.
 
 Other mods that add Qi missions or change Qi's shop can be installed alongside it. The extra shop offers are skipped when another entry already sells the same item for Qi Gems, and the Qi Gem multiplier applies to every Qi order on the board, including other mods' Qi missions.
 
-Source: https://github.com/cjber/walnut-room-missions
+## Support
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/walnut-room-missions/issues).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)

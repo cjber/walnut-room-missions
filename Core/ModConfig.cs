@@ -11,6 +11,9 @@ namespace WalnutRoomMissions
         /// <summary>Give an item stack on top of the Qi Gems when one of this mod's missions is completed.</summary>
         public bool ItemRewards { get; set; } = true;
 
+        /// <summary>Track Qi's regard: rank letters, contracts on the board and reserve stock in the shop.</summary>
+        public bool QiStanding { get; set; } = true;
+
         /// <summary>Add high-value loot to Mr. Qi's Walnut Room shop.</summary>
         public bool AddShopLoot { get; set; } = true;
     }

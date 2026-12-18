@@ -15,7 +15,7 @@ SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) that adds twelve M
 
 - `Core/` holds game-independent rules, the mission catalog, shop loot and config defaults; it is compiled into both the mod and the tests. Keep game types out of it.
 - Player-facing text lives in `WalnutRoomMissions/i18n/default.json`; every mission key in `Core/MissionCatalog.cs` and every config or command key in `Core/ModTextKeys.cs` needs its strings there (tests enforce it).
-- `WalnutRoomMissions/manifest.json` `Version` matches the release tag and the csproj `Version`.
+- `WalnutRoomMissions/manifest.json` `Version` matches the release tag; it is the only place the version lives.
 - No em or en dashes in any text.
 
 ## Standards

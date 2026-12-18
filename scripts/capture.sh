@@ -96,6 +96,14 @@ if grep -E '^\[[0-9:]+ (ERROR|ALERT) +Walnut Room Missions( Capture)?\]' "$SMAPI
   echo "capture: SMAPI reported an error" >&2
   exit 1
 fi
+if ! grep -q "standing check passed" "$LOG"; then
+  echo "capture: the in-game standing check did not run" >&2
+  exit 1
+fi
+if ! grep -q "contract gating check passed" "$LOG"; then
+  echo "capture: the in-game contract gating check did not run" >&2
+  exit 1
+fi
 if ! grep -q "mission check passed" "$LOG"; then
   echo "capture: the in-game mission check did not run" >&2
   exit 1
@@ -105,7 +113,7 @@ if ! grep -q "capture complete" "$LOG"; then
   tail -80 "$LOG" >&2
   exit 1
 fi
-for shot in qi-room qi-board qi-shop; do
+for shot in qi-room qi-board qi-contracts qi-letter qi-shop qi-reserve; do
   if [ ! -f "$SHOTS/$shot.png" ]; then
     echo "capture: missing $shot.png" >&2
     exit 1
@@ -119,7 +127,7 @@ from pathlib import Path
 from PIL import Image, ImageStat
 
 shots = Path(sys.argv[1])
-for name in ("qi-room", "qi-board", "qi-shop"):
+for name in ("qi-room", "qi-board", "qi-contracts", "qi-letter", "qi-shop", "qi-reserve"):
     path = shots / (name + ".png")
     image = Image.open(path).convert("RGB")
     if image.size != (1600, 900):
@@ -133,5 +141,5 @@ for name in ("qi-room", "qi-board", "qi-shop"):
 PY
 
 mkdir -p docs/screenshots
-cp "$SHOTS/qi-room.png" "$SHOTS/qi-board.png" "$SHOTS/qi-shop.png" docs/screenshots/
+cp "$SHOTS"/qi-*.png docs/screenshots/
 echo "Captured docs/screenshots"
