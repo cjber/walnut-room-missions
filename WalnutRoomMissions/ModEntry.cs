@@ -299,12 +299,31 @@ namespace WalnutRoomMissions
 
         private void LogStanding()
         {
-            int completed = QiStanding.CountMissions(Game1.player.team.completedSpecialOrders);
-            StandingRank? current = QiStanding.Reached(completed).LastOrDefault();
-            StandingRank? next = QiStanding.Next(completed);
-            string rank = current is null ? "none yet" : this.Helper.Translation.Get(current.NameKey);
-            string more = next is null ? "the top rank" : $"{next.MissionsRequired - completed} more for {this.Helper.Translation.Get(next.NameKey)}";
-            this.Monitor.Log($"Qi's standing: {rank}, {completed} of {MissionCatalog.All.Count} missions completed, {more}.", LogLevel.Info);
+            StandingStatus status = QiStanding.Status(Game1.player.team.completedSpecialOrders, Game1.player.mailReceived);
+            string rank = status.CurrentRank is null
+                ? this.Helper.Translation.Get(ModTextKeys.CommandStandingNone)
+                : this.Helper.Translation.Get(status.CurrentRank.NameKey);
+            string detail;
+            if (status.PendingRank is not null)
+                detail = this.Helper.Translation.Get(ModTextKeys.CommandStandingPending, new { rank = this.Helper.Translation.Get(status.PendingRank.NameKey) });
+            else if (status.NextRank is null)
+                detail = this.Helper.Translation.Get(ModTextKeys.CommandStandingTop);
+            else
+                detail = this.Helper.Translation.Get(ModTextKeys.CommandStandingNext, new
+                {
+                    count = status.NextRank.MissionsRequired - status.MissionsCompleted,
+                    rank = this.Helper.Translation.Get(status.NextRank.NameKey),
+                });
+            this.Monitor.Log(
+                this.Helper.Translation.Get(ModTextKeys.CommandStanding, new
+                {
+                    rank,
+                    completed = status.MissionsCompleted,
+                    total = MissionCatalog.All.Count,
+                    detail,
+                }),
+                LogLevel.Info
+            );
         }
 
         private void LogStatus()

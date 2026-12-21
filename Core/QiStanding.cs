@@ -30,6 +30,17 @@ namespace WalnutRoomMissions
             $"{body}%item object {this.Gift.ItemId} {this.Gift.Amount} %%[#]{title}";
     }
 
+    /// <summary>The player's standing as the game currently shows it: flagged rank, mission count, and what comes next.</summary>
+    /// <param name="MissionsCompleted">Distinct missions of this mod completed, contracts excluded.</param>
+    /// <param name="CurrentRank">The highest rank whose flag is already in the player's mail flags, or <c>null</c> before any.</param>
+    /// <param name="PendingRank">The highest rank earned by completed missions whose flag is not set yet, when higher than <paramref name="CurrentRank"/>; otherwise <c>null</c>.</param>
+    /// <param name="NextRank">The next rank not yet earned by completed missions, or <c>null</c> at the top.</param>
+    public sealed record StandingStatus(
+        int MissionsCompleted,
+        StandingRank? CurrentRank,
+        StandingRank? PendingRank,
+        StandingRank? NextRank);
+
     /// <summary>The standing ladder and the rules that place a player on it.</summary>
     public static class QiStanding
     {
@@ -48,6 +59,17 @@ namespace WalnutRoomMissions
         {
             HashSet<string> completed = completedOrderIds.ToHashSet();
             return MissionCatalog.All.Count(mission => completed.Contains(mission.OrderId));
+        }
+
+        /// <summary>What the player's standing shows from completed missions and the mail flags actually set.</summary>
+        public static StandingStatus Status(IEnumerable<string> completedOrderIds, IEnumerable<string> receivedMailFlags)
+        {
+            int completed = CountMissions(completedOrderIds);
+            HashSet<string> flags = receivedMailFlags.ToHashSet();
+            StandingRank? current = Ranks.LastOrDefault(rank => flags.Contains(rank.FlagKey));
+            StandingRank? pending = Reached(completed)
+                .LastOrDefault(rank => current is null || rank.Number > current.Number);
+            return new StandingStatus(completed, current, pending, Next(completed));
         }
 
         /// <summary>Every rank reached with this many completed missions, lowest first.</summary>

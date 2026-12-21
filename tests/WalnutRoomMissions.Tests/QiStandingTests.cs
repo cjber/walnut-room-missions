@@ -48,6 +48,32 @@ public class QiStandingTests
         Assert.Null(QiStanding.Next(9));
     }
 
+    [Theory]
+    [InlineData(2, 0, null, null, "Regular")]
+    [InlineData(3, 0, null, "Regular", "Partner")]
+    [InlineData(6, 1, "Regular", "Partner", "Insider")]
+    [InlineData(6, 2, "Partner", null, "Insider")]
+    [InlineData(9, 2, "Partner", "Insider", null)]
+    [InlineData(9, 3, "Insider", null, null)]
+    [InlineData(12, 0, null, "Insider", null)]
+    public void StatusDistinguishesUnlockedAndPendingRanks(
+        int completedCount,
+        int flaggedRanks,
+        string? currentKey,
+        string? pendingKey,
+        string? nextKey)
+    {
+        var completed = MissionCatalog.All.Take(completedCount).Select(m => m.OrderId);
+        var flags = QiStanding.Ranks.Take(flaggedRanks).Select(r => r.FlagKey);
+
+        StandingStatus status = QiStanding.Status(completed, flags);
+
+        Assert.Equal(completedCount, status.MissionsCompleted);
+        Assert.Equal(currentKey, status.CurrentRank?.Key);
+        Assert.Equal(pendingKey, status.PendingRank?.Key);
+        Assert.Equal(nextKey, status.NextRank?.Key);
+    }
+
     [Fact]
     public void CountsDistinctMissionsAndIgnoresContractsAndOtherOrders()
     {
