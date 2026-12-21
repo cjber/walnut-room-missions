@@ -98,5 +98,10 @@
   "config.shop_loot.tooltip": "Add the extra loot to Mr. Qi's Walnut Room shop.",
 
   "command.walnut_missions.description": "Lists the Walnut Room missions, rewards and what is on Qi's board. Use 'walnut_missions reload' to reload config.json.",
-  "command.walnut_missions.reloaded": "Reloaded config.json and refreshed mission data, strings and shop loot."
+  "command.walnut_missions.reloaded": "Reloaded config.json and refreshed mission data, strings and shop loot.",
+  "command.walnut_missions.standing": "Qi's standing: {{rank}}, {{completed}} of {{total}} missions completed, {{detail}}.",
+  "command.walnut_missions.standing.none": "none yet",
+  "command.walnut_missions.standing.pending": "{{rank}} pending overnight",
+  "command.walnut_missions.standing.next": "{{count}} more for {{rank}}",
+  "command.walnut_missions.standing.top": "the top rank"
 }

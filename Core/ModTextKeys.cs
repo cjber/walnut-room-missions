@@ -7,6 +7,11 @@ namespace WalnutRoomMissions
     {
         public const string CommandDescription = "command.walnut_missions.description";
         public const string CommandReloaded = "command.walnut_missions.reloaded";
+        public const string CommandStanding = "command.walnut_missions.standing";
+        public const string CommandStandingNone = "command.walnut_missions.standing.none";
+        public const string CommandStandingPending = "command.walnut_missions.standing.pending";
+        public const string CommandStandingNext = "command.walnut_missions.standing.next";
+        public const string CommandStandingTop = "command.walnut_missions.standing.top";
 
         public const string ConfigAddMissionsName = "config.add_missions.name";
         public const string ConfigAddMissionsTooltip = "config.add_missions.tooltip";
@@ -23,6 +28,11 @@ namespace WalnutRoomMissions
         {
             CommandDescription,
             CommandReloaded,
+            CommandStanding,
+            CommandStandingNone,
+            CommandStandingPending,
+            CommandStandingNext,
+            CommandStandingTop,
             ConfigAddMissionsName,
             ConfigAddMissionsTooltip,
             ConfigGemMultiplierName,
