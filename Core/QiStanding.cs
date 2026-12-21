@@ -34,7 +34,7 @@ namespace WalnutRoomMissions
     /// <param name="MissionsCompleted">Distinct missions of this mod completed, contracts excluded.</param>
     /// <param name="CurrentRank">The highest rank whose flag is already in the player's mail flags, or <c>null</c> before any.</param>
     /// <param name="PendingRank">The highest rank earned by completed missions whose flag is not set yet, when higher than <paramref name="CurrentRank"/>; otherwise <c>null</c>.</param>
-    /// <param name="NextRank">The next rank not yet earned by completed missions, or <c>null</c> at the top.</param>
+    /// <param name="NextRank">The next rank above both recorded progress and unlocked perks, or <c>null</c> at the top.</param>
     public sealed record StandingStatus(
         int MissionsCompleted,
         StandingRank? CurrentRank,
@@ -69,7 +69,8 @@ namespace WalnutRoomMissions
             StandingRank? current = Ranks.LastOrDefault(rank => flags.Contains(rank.FlagKey));
             StandingRank? pending = Reached(completed)
                 .LastOrDefault(rank => current is null || rank.Number > current.Number);
-            return new StandingStatus(completed, current, pending, Next(completed));
+            int progress = System.Math.Max(completed, current?.MissionsRequired ?? 0);
+            return new StandingStatus(completed, current, pending, Next(progress));
         }
 
         /// <summary>Every rank reached with this many completed missions, lowest first.</summary>

@@ -50,12 +50,14 @@ public class QiStandingTests
 
     [Theory]
     [InlineData(2, 0, null, null, "Regular")]
+    [InlineData(2, 1, "Regular", null, "Partner")]
+    [InlineData(2, 3, "Insider", null, null)]
     [InlineData(3, 0, null, "Regular", "Partner")]
     [InlineData(6, 1, "Regular", "Partner", "Insider")]
     [InlineData(6, 2, "Partner", null, "Insider")]
     [InlineData(9, 2, "Partner", "Insider", null)]
     [InlineData(9, 3, "Insider", null, null)]
-    [InlineData(12, 0, null, "Insider", null)]
+    [InlineData(9, 0, null, "Insider", null)]
     public void StatusDistinguishesUnlockedAndPendingRanks(
         int completedCount,
         int flaggedRanks,
