@@ -538,8 +538,22 @@ public sealed class CaptureMod : Mod
         static string RewardName(ObjectReward reward) => ItemRegistry.GetDataOrErrorItem("(O)" + reward.itemKey.Value).DisplayName;
     }
 
+    /// <summary>Checks the scripted Xvfb capture window fills a 1600x900 display before taking a shot.</summary>
+    private static void ValidateScreenshot()
+    {
+        if (Environment.GetEnvironmentVariable("WR_CAPTURE_XVFB") != "1")
+            return;
+        var display = Game1.graphics.GraphicsDevice.PresentationParameters;
+        if (display.BackBufferWidth != 1600 || display.BackBufferHeight != 900)
+            throw new InvalidOperationException($"back buffer is {display.BackBufferWidth}x{display.BackBufferHeight}, expected 1600x900");
+        Microsoft.Xna.Framework.Rectangle bounds = Game1.game1.Window.ClientBounds;
+        if (bounds != new Microsoft.Xna.Framework.Rectangle(0, 0, 1600, 900))
+            throw new InvalidOperationException($"game window does not fill the capture display: {bounds}");
+    }
+
     private void TakeScreenshot(string name)
     {
+        ValidateScreenshot();
         try
         {
             string dir = !string.IsNullOrEmpty(this.outputDir) ? this.outputDir : Path.Combine(Environment.CurrentDirectory, "docs", "screenshots");
