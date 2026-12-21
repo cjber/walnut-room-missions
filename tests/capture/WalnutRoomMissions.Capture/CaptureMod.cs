@@ -370,6 +370,13 @@ public sealed class CaptureMod : Mod
 
     private void PrepareWorld()
     {
+        if (Environment.GetEnvironmentVariable("WR_CAPTURE_XVFB") == "1")
+        {
+            Game1.graphics.PreferredBackBufferWidth = 1600;
+            Game1.graphics.PreferredBackBufferHeight = 900;
+            Game1.graphics.ApplyChanges();
+            Game1.game1.Window.Position = new Microsoft.Xna.Framework.Point(0, 0);
+        }
         Game1.timeOfDay = 1000;
         // A Monday, so a week-long mission reads 7 days and a two-week one 14 when the board opens.
         Game1.dayOfMonth = 1;
