@@ -6,9 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-23
+
 ### Changed
 
 - Collector's Contract now says to finish it before the season ends, which is when it expires, instead of "within a month".
+
+### Fixed
+
+- `walnut_missions` shows the rank you have unlocked and names the promotion due overnight, before Mr. Qi's letter arrives.
 
 ## [1.1.0] - 2026-12-18
 
