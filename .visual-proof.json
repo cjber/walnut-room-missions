@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "9eecb71e9cd466a2d2b8f261327e696617866851289c1d9a720513df0674acde",
+  "input_digest": "ee4a31d59a0d7dae41fcd23917a58b2c5de9df9554421bd27739fb0348fcc738",
   "digest_scheme": 3,
-  "source_commit": "ed4d3eea55b06357d843abfff264fe2c6b05f92c",
+  "source_commit": "4d1e7057b109bc7aa4b6d9508f2cfef60a8656fc",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-23T08:07:08Z"
+    "finished_at": "2026-12-23T09:06:36Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-23T08:07:24Z",
+    "reviewed_at": "2026-12-23T09:06:51Z",
     "coverage": {
       "verdict": "pass",
       "note": "Gallery covers room, board, contracts, letter, shop; Collector contract text change is shown in the PR captures."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/qi-board.png",
       "kind": "capture",
-      "sha256": "4a00727687a0be92a87c92e3aa0f6614abfd5d5a4ad49556f49ec4815e574558",
+      "sha256": "d298388ab138f80031430e121fde3db380c8c2c5123db6a78c6f96ef246ee8e0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/qi-contracts.png",
       "kind": "capture",
-      "sha256": "48f8fe1abd3a42a59e8364cce2576938210a757158fcaffb0283e0a1971e8298",
+      "sha256": "24ae63dcc07a7db2d47aca35f9effcd1fe83baf7bc1f925babda05e1d4c819ea",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/qi-letter.png",
       "kind": "capture",
-      "sha256": "10c8305c60477486c5ac5d679d2efe99a3e2d2e96d10f546255c5b21901517ed",
+      "sha256": "f56a2458445fd2459f341cf12764d2d77ab4f21d362e964fa52060b80a64d273",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/qi-reserve.png",
       "kind": "capture",
-      "sha256": "b211aed1aa38e2710b2304292d674b163a11c3ec0838fa355fe44217aaa1dc5c",
+      "sha256": "777efb26b2f4eaffcbeb295ca99c05c3fc921571a7b7245919ea5e0ef070811d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/qi-room.png",
       "kind": "capture",
-      "sha256": "130a4ce4329f5c8287fdf3deac7c612f022d794f389750a250f117dc7a33a6d9",
+      "sha256": "262ad9ebc525b45013858e7846b4ceff426fe4473de06c1cd1e4b63ebfbb0dcd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/qi-shop.png",
       "kind": "capture",
-      "sha256": "079d180c73031d32e46c81afc56a24dbba100cbd0a368223c21a23782ef598d4",
+      "sha256": "1a04321fa99cd9af5f1aac69c510eb2510e3df1993c2e5e03816150763b1ef0f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
