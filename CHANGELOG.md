@@ -8,7 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- Collector's Contract lasts two weeks, like the other contracts, instead of ending with the season. As a two-week contract, Qi can also offer it from the 16th of a season on. A contract already accepted keeps its old end date.
+- Collector's Contract now says to finish it before the season ends, which is when it expires, instead of "within a month".
 
 ## [1.1.0] - 2026-12-18
 

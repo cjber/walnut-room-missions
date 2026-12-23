@@ -39,7 +39,7 @@ Letter gifts are 5 Mega Bombs, 2 Magic Rock Candies and a Prismatic Shard. Qi's 
 
 ## Contracts
 
-Each rank opens one contract: Slayer's Contract at Regular, Grower's Contract at Partner and Collector's Contract at Insider. They ask for two things at once, run two weeks and pay more than any mission, from 80 to 120 Qi Gems before the multiplier plus 20 Mega Bombs, 25 Iridium Bars or 3 Prismatic Shards.
+Each rank opens one contract: Slayer's Contract at Regular, Grower's Contract at Partner and Collector's Contract at Insider. They ask for two things at once and pay more than any mission, from 80 to 120 Qi Gems before the multiplier plus 20 Mega Bombs, 25 Iridium Bars or 3 Prismatic Shards. Slayer's and Grower's run two weeks, while Collector's lasts until the season ends.
 
 ![Qi's board offering Slayer's Contract for 120 Qi Gems and Grower's Contract for 135, both for 14 days](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-contracts.png)
 

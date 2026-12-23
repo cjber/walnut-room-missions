@@ -155,7 +155,7 @@ namespace WalnutRoomMissions
                 new ObjectiveDef("Ship", 400, Tags("quality_iridium,category_vegetable/category_fruits")),
                 new ObjectiveDef("Ship", 200, Tags("category_artisan_goods")),
             }, RequiredRank: 2),
-            new MissionDef("CollectorContract", "TwoWeeks", "", 120, new RewardItem("74", 3), new[]
+            new MissionDef("CollectorContract", "Month", "", 120, new RewardItem("74", 3), new[]
             {
                 new ObjectiveDef("Collect", 30, Tags("id_o_72")),
                 new ObjectiveDef("Collect", 3, Tags("id_o_74")),
