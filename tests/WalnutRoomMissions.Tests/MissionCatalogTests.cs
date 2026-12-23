@@ -169,6 +169,7 @@ public class MissionCatalogTests
             {
                 "Week" => "within the week|this week|in a week",
                 "TwoWeeks" => "within two weeks",
+                "Month" => "before the season ends",
                 _ => throw new InvalidOperationException($"No wording known for {mission.Duration}"),
             };
             Assert.Matches(stated, translations[mission.TextKey]);
