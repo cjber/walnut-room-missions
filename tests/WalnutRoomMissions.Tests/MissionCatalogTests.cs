@@ -160,6 +160,22 @@ public class MissionCatalogTests
     }
 
     [Fact]
+    public void OrderTextStatesTheDuration()
+    {
+        Dictionary<string, string> translations = Translations();
+        foreach (MissionDef mission in MissionCatalog.Every)
+        {
+            string stated = mission.Duration switch
+            {
+                "Week" => "within the week|this week|in a week",
+                "TwoWeeks" => "within two weeks",
+                _ => throw new InvalidOperationException($"No wording known for {mission.Duration}"),
+            };
+            Assert.Matches(stated, translations[mission.TextKey]);
+        }
+    }
+
+    [Fact]
     public void TranslationsHaveNoOrphansOrDashes()
     {
         var keys = MissionCatalog.Every.SelectMany(m => m.StringKeys).Concat(QiStanding.StringKeys).Concat(ModTextKeys.All).ToHashSet();

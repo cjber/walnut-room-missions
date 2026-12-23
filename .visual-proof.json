@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "fd955d3ccefe03853c49476cf1e3dfa5d97e4b60697516d314c673357a541a05",
+  "input_digest": "9eecb71e9cd466a2d2b8f261327e696617866851289c1d9a720513df0674acde",
   "digest_scheme": 3,
-  "source_commit": "13f68e7fcabd983f562b02e4ef67c29d6bd49b2d",
+  "source_commit": "ed4d3eea55b06357d843abfff264fe2c6b05f92c",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T20:23:16Z"
+    "finished_at": "2026-12-23T08:07:08Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-21T20:23:34Z",
+    "reviewer": "model:claude-sonnet-5-6",
+    "reviewed_at": "2026-12-23T08:07:24Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Shots show the missions board, standing letter, contracts, shop and reserve stock."
+      "note": "Gallery covers room, board, contracts, letter, shop; Collector contract text change is shown in the PR captures."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/qi-board.png",
       "kind": "capture",
-      "sha256": "bb5df302cd18d4c14665f471c83beed91cbec43e9504562afdfd2b928476ba1b",
+      "sha256": "4a00727687a0be92a87c92e3aa0f6614abfd5d5a4ad49556f49ec4815e574558",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Both offers fit with the board in context and reward amounts visible."
+      "note": "two missions, 14 and 7 days, text readable"
     },
     {
       "path": "docs/screenshots/qi-contracts.png",
       "kind": "capture",
-      "sha256": "78d8fcd3ca3aa330a925778d2a9ad0d20535ddb292fb4fc2a7469b446708a40a",
+      "sha256": "48f8fe1abd3a42a59e8364cce2576938210a757158fcaffb0283e0a1971e8298",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Two contracts with objectives readable."
+      "note": "Slayer and Grower contracts, 14 days, text readable"
     },
     {
       "path": "docs/screenshots/qi-letter.png",
       "kind": "capture",
-      "sha256": "ed43aac8f6e9fa226c3246f30c668be07180502b03d098cf6b54aa2d832a6071",
+      "sha256": "10c8305c60477486c5ac5d679d2efe99a3e2d2e96d10f546255c5b21901517ed",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Letter menu, readable."
+      "note": "rank letter readable, attachment shown"
     },
     {
       "path": "docs/screenshots/qi-reserve.png",
       "kind": "capture",
-      "sha256": "3ad378ce041dd022655bf45fc091578d00a27ab060344317cc3c8701e2562195",
+      "sha256": "b211aed1aa38e2710b2304292d674b163a11c3ec0838fa355fe44217aaa1dc5c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Reserve stock rows readable."
+      "note": "reserve stock and prices readable"
     },
     {
       "path": "docs/screenshots/qi-room.png",
       "kind": "capture",
-      "sha256": "c9458492052aa28969be22ad047318a5815bc2e0560e338616c9e744c58197d8",
+      "sha256": "130a4ce4329f5c8287fdf3deac7c612f022d794f389750a250f117dc7a33a6d9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Room with player at board and Qi."
+      "note": "Walnut Room at the board"
     },
     {
       "path": "docs/screenshots/qi-shop.png",
       "kind": "capture",
-      "sha256": "1749f4d90290e85cc48f7dd6ef7f9b9726a3f276de6d056c9cd37729cc7a10f4",
+      "sha256": "079d180c73031d32e46c81afc56a24dbba100cbd0a368223c21a23782ef598d4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,7 +112,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Shop rows readable."
+      "note": "shop stock and prices readable"
     },
     {
       "path": "media/icon-400.png",
@@ -121,7 +121,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Drawn pixel gem icon, readable at small size."
+      "note": "icon unchanged"
     }
   ]
 }

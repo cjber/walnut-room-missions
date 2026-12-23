@@ -72,7 +72,7 @@ Each rank opens one contract. They are longer than a mission, ask for two things
 | --- | --- | --- | --- |
 | Slayer's Contract | Qi's Regular | Slay 300 volcano monsters and reach floor 250 of the Skull Cavern within two weeks | 80 Qi Gems + 20 Mega Bombs |
 | Grower's Contract | Qi's Partner | Ship 400 iridium-quality fruits or vegetables and 200 artisan goods within two weeks | 90 Qi Gems + 25 Iridium Bars |
-| Collector's Contract | Qi's Insider | Collect 30 Diamonds and 3 Prismatic Shards within a month | 120 Qi Gems + 3 Prismatic Shards |
+| Collector's Contract | Qi's Insider | Collect 30 Diamonds and 3 Prismatic Shards within two weeks | 120 Qi Gems + 3 Prismatic Shards |
 
 ![Qi's board offering Slayer's Contract for 120 Qi Gems and Grower's Contract for 135, both for 14 days](docs/screenshots/qi-contracts.png)
 
