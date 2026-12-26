@@ -7,6 +7,7 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.GameData.SpecialOrders;
+using StardewValley.Internal;
 using StardewValley.Inventories;
 using StardewValley.Menus;
 using StardewValley.SpecialOrders;
