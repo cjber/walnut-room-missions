@@ -6,8 +6,9 @@ using System.Linq;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
-using StardewValley.Menus;
 using StardewValley.GameData.SpecialOrders;
+using StardewValley.Inventories;
+using StardewValley.Menus;
 using StardewValley.SpecialOrders;
 using StardewValley.SpecialOrders.Objectives;
 using StardewValley.SpecialOrders.Rewards;
@@ -24,7 +25,13 @@ public sealed class CaptureMod : Mod
     private const string ContractRightId = Prefix + "GrowerContract";
     private static readonly string[] RankKeys = { "Regular", "Partner", "Insider" };
     private static readonly string[] ContractKeys = { "SlayerContract", "GrowerContract", "CollectorContract" };
-    private static readonly string[] BaseMissions = { "VolcanicPurge", "IridiumHarvest", "TropicalAngler" };
+    private static readonly string[] MissionKeys =
+    {
+        "VolcanicPurge", "IridiumHarvest", "TropicalAngler", "ArtisanEmpire", "FossilDig", "DeepDive",
+        "DiamondRush", "IslandFeast", "IslandOrchard", "DragonHoard", "SerpentHunt", "GoldenClutch",
+    };
+    private static readonly string[] SundayMissions = { "DragonHoard", "IslandOrchard", "IslandFeast" };
+    private static readonly string[] MondayMissions = { "SerpentHunt", "GoldenClutch", "VolcanicPurge" };
     private const int ExpectedMissions = 15;
 
     private readonly string? outputDir = Environment.GetEnvironmentVariable("WR_CAPTURE_OUT");
@@ -34,6 +41,9 @@ public sealed class CaptureMod : Mod
     private const int WarpY = 8;
 
     private int settleAttempts;
+    private int attempts;
+    private bool endOfNightSeen;
+    private bool deterministicRoll;
     private DateTime titleSeenAt;
     private bool worldRequested;
     private bool worldReady;
@@ -44,6 +54,7 @@ public sealed class CaptureMod : Mod
     {
         helper.Events.GameLoop.GameLaunched += (_, _) => this.Monitor.Log("capture mode started", LogLevel.Info);
         helper.Events.GameLoop.UpdateTicked += (_, _) => this.OnUpdateTicked();
+        helper.Events.Content.AssetRequested += this.OnAssetRequested;
         helper.Events.Display.Rendering += (_, _) =>
         {
             Game1.mouseCursorTransparency = 0f;
@@ -127,32 +138,65 @@ public sealed class CaptureMod : Mod
         }
     }
 
+    private void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
+    {
+        if (!this.deterministicRoll || !e.NameWithoutLocale.IsEquivalentTo("Data/SpecialOrders"))
+            return;
+        e.Edit(asset =>
+        {
+            IDictionary<string, SpecialOrderData> orders = asset.AsDictionary<string, SpecialOrderData>().Data;
+            foreach (KeyValuePair<string, SpecialOrderData> entry in orders)
+            {
+                string id = entry.Key;
+                SpecialOrderData order = entry.Value;
+                if (order.OrderType != "Qi")
+                    continue;
+                bool pinned = id == Prefix + "TropicalAngler" || ContractKeys.Any(key => id == Prefix + key);
+                if (!pinned)
+                    order.Condition = "FALSE";
+            }
+        }, (AssetEditPriority)(AssetEditPriority.Late + 1));
+    }
+
     private void RunStep()
     {
         switch (this.step)
         {
             case 0:
                 this.VerifyMissions();
-                this.VerifyGating();
-                this.CompleteThreeMissions();
-                Game1.NewDay(0f);
+                this.StartSunday();
                 this.step = 100;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(6);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
             case 100:
-                if (Game1.fadeToBlack || Game1.fadeToBlackAlpha > 0f || Game1.activeClickableMenu is not null)
-                {
-                    this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
-                    if (Game1.activeClickableMenu is not null && ++this.settleAttempts > 20)
-                        throw new InvalidOperationException($"a menu is blocking the new day: {Game1.activeClickableMenu.GetType().Name}");
-                    break;
-                }
-                this.VerifyStanding();
-                this.ResetStanding();
-                this.settleAttempts = 0;
-                this.PrepareWorld();
-                this.step = 1;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
+                this.FinishSunday();
+                break;
+            case 110:
+                this.WaitForMorning(8, 120);
+                break;
+            case 120:
+                this.StartMondayView();
+                break;
+            case 121:
+                this.WaitForMondayView();
+                break;
+            case 122:
+                this.FinishMondayBoard();
+                break;
+            case 123:
+                this.OpenRegularLetter();
+                break;
+            case 124:
+                this.CloseRegularLetterAndStartMondayMissions();
+                break;
+            case 125:
+                this.FinishMondayMissions();
+                break;
+            case 130:
+                this.WaitForMorning(9, 131);
+                break;
+            case 131:
+                this.VerifyTuesday();
                 break;
             case 1:
                 if (!this.InWalnutRoom())
@@ -234,48 +278,288 @@ public sealed class CaptureMod : Mod
         }
     }
 
-    /// <summary>The gate a rank puts on contracts: closed with no rank, open once the rank's flag is set.</summary>
+    /// <summary>The gate a rank puts on contracts: closed with no missions completed, then open at 3, 6 and 9 non-contract missions.</summary>
     private void VerifyGating()
     {
+        var problems = new List<string>();
         foreach (string key in ContractKeys)
         {
             SpecialOrderData order = DataLoader.SpecialOrders(Game1.content)[Prefix + key];
             if (string.IsNullOrEmpty(order.Condition))
-                throw new InvalidOperationException($"{key} has no rank condition");
+            {
+                problems.Add($"{key} has no rank condition");
+                continue;
+            }
             if (GameStateQuery.CheckConditions(order.Condition))
-                throw new InvalidOperationException($"{key} is open before any rank is reached");
+                problems.Add($"{key} is open before any mission is completed");
         }
 
-        foreach ((string rank, int i) in RankKeys.Select((r, i) => (r, i)))
+        for (int rank = 0; rank < RankKeys.Length; rank++)
         {
-            Game1.player.mailReceived.Add(Prefix + "Rank_" + rank);
-            string key = ContractKeys[i];
-            SpecialOrderData order = DataLoader.SpecialOrders(Game1.content)[Prefix + key];
-            if (!GameStateQuery.CheckConditions(order.Condition))
-                throw new InvalidOperationException($"{key} stays closed after {rank}");
+            foreach (string missionKey in MissionKeys.Skip(rank * 3).Take(3))
+                Game1.player.team.completedSpecialOrders.Add(Prefix + missionKey);
+
+            for (int contract = 0; contract < ContractKeys.Length; contract++)
+            {
+                SpecialOrderData order = DataLoader.SpecialOrders(Game1.content)[Prefix + ContractKeys[contract]];
+                if (string.IsNullOrEmpty(order.Condition))
+                    continue;
+                bool open = GameStateQuery.CheckConditions(order.Condition);
+                bool expected = contract <= rank;
+                if (open != expected)
+                    problems.Add($"{ContractKeys[contract]} is {(open ? "open" : "closed")} with {(rank + 1) * 3} missions completed");
+            }
         }
+
         this.ResetStanding();
+        this.FailOnProblems("contract gating check", problems);
         this.Monitor.Log("contract gating check passed", LogLevel.Info);
     }
 
-    private void CompleteThreeMissions()
+    private void StartSunday()
     {
-        foreach (string key in BaseMissions)
-            Game1.player.team.completedSpecialOrders.Add(Prefix + key);
+        Game1.dayOfMonth = 7;
+        Game1.stats.DaysPlayed = 7;
+        this.AcceptMissions(SundayMissions, 10);
     }
 
-    /// <summary>The player slept after completing three missions: Qi must have raised the rank and posted the letter.</summary>
-    private void VerifyStanding()
+    private void FinishSunday()
     {
-        string flag = Prefix + "Rank_Regular";
-        string letter = Prefix + "Letter_Regular";
-        if (!Game1.player.mailReceived.Contains(flag))
-            throw new InvalidOperationException("three completed missions did not raise the Regular rank");
-        if (!Game1.player.mailbox.Contains(letter) && !Game1.player.mailForTomorrow.Contains(letter) && !Game1.player.mailReceived.Contains(letter))
-            throw new InvalidOperationException("the Regular letter was not delivered");
+        FinishOrder(RequireOrder(Prefix + "DragonHoard"));
+
+        IInventory shippingBin = Game1.getFarm().getShippingBin(Game1.player);
+        shippingBin.Add(ItemRegistry.Create("(O)91", 300));
+        shippingBin.Add(ItemRegistry.Create("(O)194", 100));
+
+        if (Game1.player.team.completedSpecialOrders.Count != 1 || !Game1.player.team.completedSpecialOrders.Contains(Prefix + "DragonHoard"))
+            throw new InvalidOperationException($"expected only DragonHoard completed before sleeping, found {string.Join(", ", Game1.player.team.completedSpecialOrders)}");
+
+        this.deterministicRoll = true;
+        this.Helper.GameContent.InvalidateCache("Data/SpecialOrders");
+        this.endOfNightSeen = false;
+        this.attempts = 0;
+        Game1.NewDay(0f);
+        this.step = 110;
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(250);
+    }
+
+    private void WaitForMorning(int day, int nextStep)
+    {
+        if (++this.attempts > 240)
+            throw new InvalidOperationException($"overnight to day {day} did not settle (day={Game1.dayOfMonth}, menu={Game1.activeClickableMenu?.GetType().Name ?? "none"}, endOfNight={Game1.showingEndOfNightStuff}, fade={Game1.fadeToBlack}, alpha={Game1.fadeToBlackAlpha}, globalFade={Game1.globalFade})");
+
+        if (Game1.showingEndOfNightStuff || Game1.activeClickableMenu is ShippingMenu)
+            this.endOfNightSeen = true;
+
+        if (Game1.activeClickableMenu is ShippingMenu shipping)
+        {
+            shipping.receiveLeftClick(shipping.okButton.bounds.Center.X, shipping.okButton.bounds.Center.Y);
+            this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(250);
+            return;
+        }
+
+        if (this.endOfNightSeen && !Game1.showingEndOfNightStuff && Game1.dayOfMonth == day && Game1.activeClickableMenu is null && !Game1.fadeToBlack && Game1.fadeToBlackAlpha <= 0f && !Game1.globalFade && !Game1.isWarping)
+        {
+            this.attempts = 0;
+            this.step = nextStep;
+            this.stepAt = DateTime.UtcNow;
+            return;
+        }
+
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(250);
+    }
+
+    private void StartMondayView()
+    {
+        this.PrepareCaptureWindow();
+        Microsoft.Xna.Framework.Point mailbox = Game1.player.getMailboxPosition();
+        Game1.warpFarmer("Farm", mailbox.X, mailbox.Y + 1, 0);
+        this.attempts = 0;
+        this.step = 121;
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+    }
+
+    private void WaitForMondayView()
+    {
+        if (++this.attempts > 20)
+            throw new InvalidOperationException($"could not settle at the farm mailbox (location={Game1.currentLocation?.NameOrUniqueName}, warping={Game1.isWarping}, event={Game1.CurrentEvent?.id})");
+
+        if (Game1.currentLocation?.Name != "Farm" || Game1.isWarping || Game1.fadeToBlack || Game1.fadeToBlackAlpha > 0f || Game1.globalFade || Game1.activeClickableMenu is not null || Game1.CurrentEvent is not null)
+        {
+            if (Game1.CurrentEvent is { } current)
+            {
+                this.Monitor.Log($"skipping event {current.id}", LogLevel.Info);
+                current.skipEvent();
+            }
+            else if (Game1.currentLocation?.Name != "Farm" && !Game1.isWarping)
+            {
+                Microsoft.Xna.Framework.Point mailbox = Game1.player.getMailboxPosition();
+                Game1.warpFarmer("Farm", mailbox.X, mailbox.Y + 1, 0);
+            }
+            this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
+            return;
+        }
+
+        this.TakeScreenshot("proof-monday-mailbox");
+        this.OpenBoard();
+        this.step = 122;
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
+    }
+
+    private void FinishMondayBoard()
+    {
+        this.TakeScreenshot("proof-monday-board");
+        this.CloseMenu();
+        this.VerifyMonday();
+        this.deterministicRoll = false;
+        this.Helper.GameContent.InvalidateCache("Data/SpecialOrders");
+        this.attempts = 0;
+        this.step = 123;
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
+    }
+
+    private void VerifyMonday()
+    {
+        var problems = new List<string>();
+        if (Game1.dayOfMonth != 8)
+            problems.Add($"expected day 8, was day {Game1.dayOfMonth}");
+        foreach (string key in SundayMissions)
+        {
+            if (!Game1.player.team.completedSpecialOrders.Contains(Prefix + key))
+                problems.Add($"{key} is not completed");
+        }
+        if (!Game1.player.mailReceived.Contains(Prefix + "Rank_Regular"))
+            problems.Add("the Regular rank flag is not set");
+        int regularCount = Game1.player.mailbox.Count(id => id == Prefix + "Letter_Regular");
+        if (regularCount != 1)
+            problems.Add($"expected Letter_Regular once in the mailbox, found {regularCount}");
+        if (!Game1.player.team.availableSpecialOrders.Any(order => order.questKey.Value == Prefix + "SlayerContract"))
+            problems.Add("SlayerContract is not on the Qi board");
+        foreach (string key in ContractKeys.Skip(1))
+        {
+            if (Game1.player.team.availableSpecialOrders.Any(order => order.questKey.Value == Prefix + key))
+                problems.Add($"{key} is on the Qi board");
+        }
         if (Game1.player.mailReceived.Contains(Prefix + "Rank_Partner"))
-            throw new InvalidOperationException("three missions raised Partner");
-        this.Monitor.Log("standing check passed: three missions made a Regular and Qi wrote", LogLevel.Info);
+            problems.Add("the Partner rank flag is already set");
+        List<string> stock = ShopBuilder.GetShopStock("QiGemShop").Keys.Select(item => item.QualifiedItemId).ToList();
+        if (!stock.Contains("(O)749"))
+            problems.Add("the Regular reserve stock (Omni Geode) is not in Qi's shop");
+        if (stock.Contains("(O)279"))
+            problems.Add("the Partner reserve stock (Magic Rock Candy) is already in Qi's shop");
+
+        this.FailOnProblems("standing check", problems);
+        this.Monitor.Log("Monday check passed: the Regular letter arrived and Slayer's Contract and the reserve stock are on offer", LogLevel.Info);
+    }
+
+    private void OpenRegularLetter()
+    {
+        string letter = Prefix + "Letter_Regular";
+        if (Game1.player.mailReceived.Contains(letter))
+        {
+            this.step = 124;
+            this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
+            return;
+        }
+        if (++this.attempts > 20)
+            throw new InvalidOperationException($"the Regular letter did not open (mailbox={string.Join(", ", Game1.player.mailbox)})");
+        if (Game1.activeClickableMenu is not null)
+            this.CloseMenu();
+        if (Game1.player.mailbox.Count == 0)
+            throw new InvalidOperationException("the mailbox ran out before Letter_Regular appeared");
+        Game1.currentLocation.mailbox();
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
+    }
+
+    private void CloseRegularLetterAndStartMondayMissions()
+    {
+        this.CloseMenu();
+        if (Game1.player.mailbox.Contains(Prefix + "Letter_Regular"))
+            throw new InvalidOperationException("Letter_Regular is still in the mailbox after opening it");
+        this.Monitor.Log($"Regular letter opened: {Game1.player.mailbox.Count} letters remain in the mailbox", LogLevel.Info);
+        this.AcceptMissions(MondayMissions, 20);
+        this.attempts = 0;
+        this.step = 125;
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+    }
+
+    private void FinishMondayMissions()
+    {
+        foreach (string key in MondayMissions)
+            FinishOrder(RequireOrder(Prefix + key));
+        foreach (string key in MondayMissions)
+        {
+            if (!Game1.player.team.completedSpecialOrders.Contains(Prefix + key))
+                throw new InvalidOperationException($"{key} did not complete before sleeping");
+        }
+        this.endOfNightSeen = false;
+        this.attempts = 0;
+        Game1.NewDay(0f);
+        this.step = 130;
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(250);
+    }
+
+    private void VerifyTuesday()
+    {
+        var problems = new List<string>();
+        int partnerCount = Game1.player.mailbox.Count(id => id == Prefix + "Letter_Partner");
+        if (partnerCount != 1)
+            problems.Add($"expected Letter_Partner once in the mailbox, found {partnerCount}");
+        if (Game1.player.mailbox.Contains(Prefix + "Letter_Regular"))
+            problems.Add("Letter_Regular is still in the mailbox");
+        if (Game1.player.mailForTomorrow.Contains(Prefix + "Letter_Regular"))
+            problems.Add("Letter_Regular is still in mailForTomorrow");
+        if (!Game1.player.mailReceived.Contains(Prefix + "Rank_Partner"))
+            problems.Add("the Partner rank flag is not set");
+        if (Game1.player.mailReceived.Contains(Prefix + "Rank_Insider"))
+            problems.Add("the Insider rank flag is already set");
+
+        this.FailOnProblems("standing check", problems);
+        this.Monitor.Log("standing check passed: the Regular letter was opened, the board rolled Slayer's Contract, and three more missions made a Partner and Qi wrote", LogLevel.Info);
+        this.ResetStanding();
+        this.VerifyGating();
+        this.settleAttempts = 0;
+        this.PrepareWorld();
+        this.step = 1;
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
+    }
+
+    private void FailOnProblems(string check, List<string> problems)
+    {
+        if (problems.Count == 0)
+            return;
+        foreach (string problem in problems)
+            this.Monitor.Log($"{check} failed: {problem}", LogLevel.Error);
+        Environment.Exit(1);
+    }
+
+    private void AcceptMissions(string[] keys, int baseSeed)
+    {
+        for (int i = 0; i < keys.Length; i++)
+        {
+            string id = Prefix + keys[i];
+            SpecialOrder order = SpecialOrder.GetSpecialOrder(id, baseSeed + i);
+            if (order is null)
+                throw new InvalidOperationException($"could not build special order {id}");
+            Game1.player.team.specialOrders.Add(order);
+        }
+    }
+
+    private static SpecialOrder RequireOrder(string key)
+    {
+        foreach (SpecialOrder order in Game1.player.team.specialOrders)
+        {
+            if (order.questKey.Value == key)
+                return order;
+        }
+        throw new InvalidOperationException($"special order {key} is not active");
+    }
+
+    private static void FinishOrder(SpecialOrder order)
+    {
+        foreach (OrderObjective objective in order.objectives)
+            objective.SetCount(objective.GetMaxCount());
+        order.ConfirmCompleteDonations();
     }
 
     private void ResetStanding()
@@ -287,8 +571,10 @@ public sealed class CaptureMod : Mod
             Game1.player.mailbox.Remove(Prefix + "Letter_" + rank);
             Game1.player.mailForTomorrow.Remove(Prefix + "Letter_" + rank);
         }
-        foreach (string key in BaseMissions)
-            Game1.player.team.completedSpecialOrders.Remove(Prefix + key);
+        Game1.player.team.completedSpecialOrders.RemoveWhere(id => id.StartsWith(Prefix));
+        Game1.player.team.specialOrders.RemoveWhere(_ => true);
+        Game1.player.team.availableSpecialOrders.RemoveWhere(order => order.orderType.Value == "Qi");
+        Game1.player.team.acceptedSpecialOrderTypes.Remove("Qi");
     }
 
     private void GrantRanks()
@@ -368,7 +654,7 @@ public sealed class CaptureMod : Mod
         Game1.globalFade = false;
     }
 
-    private void PrepareWorld()
+    private void PrepareCaptureWindow()
     {
         if (Environment.GetEnvironmentVariable("WR_CAPTURE_XVFB") == "1")
         {
@@ -377,6 +663,11 @@ public sealed class CaptureMod : Mod
             Game1.graphics.ApplyChanges();
             Game1.game1.Window.Position = new Microsoft.Xna.Framework.Point(0, 0);
         }
+    }
+
+    private void PrepareWorld()
+    {
+        this.PrepareCaptureWindow();
         Game1.timeOfDay = 1000;
         // A Monday, so a week-long mission reads 7 days and a two-week one 14 when the board opens.
         Game1.dayOfMonth = 1;

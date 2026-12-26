@@ -73,7 +73,7 @@ Reward changes apply to new missions the board offers; a mission already on the 
 
 ## Compatibility
 
-Needs Stardew Valley 1.6.15, SMAPI 4.5.2 or later and access to the Walnut Room (100 Golden Walnuts found). Works in single player and multiplayer: install it on the host and every player, with the same config. Finished missions count for the whole team, each player earns their own letters and reserve stock, and the board offers a contract according to the host's rank. The mod adds no world objects, and removing it leaves your saves loadable.
+Needs Stardew Valley 1.6.15, SMAPI 4.5.2 or later and access to the Walnut Room (100 Golden Walnuts found). Works in single player and multiplayer: install it on the host and every player, with the same config. Finished missions count for the whole team, each player earns their own letters and reserve stock, and the board offers contracts by the team's tally. The mod adds no world objects, and removing it leaves your saves loadable.
 
 Other mods that add Qi missions or change Qi's shop can be installed alongside it. The extra shop offers are skipped when another entry already sells the same item for Qi Gems, and the Qi Gem multiplier applies to every Qi order on the board, including other mods' Qi missions.
 

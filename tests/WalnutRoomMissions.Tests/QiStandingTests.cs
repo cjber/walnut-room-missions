@@ -120,7 +120,14 @@ public class QiStandingTests
     public void ThereIsOneContractPerRankAndEachNeedsItsRank()
     {
         Assert.Equal(QiStanding.Ranks.Select(r => r.Number), MissionCatalog.Contracts.Select(c => c.RequiredRank));
-        Assert.All(MissionCatalog.Contracts, c => Assert.Equal(QiStanding.ByNumber(c.RequiredRank).Condition, c.Condition));
+        Assert.Equal(
+            new[]
+            {
+                "cjber.WalnutRoomMissions_MISSIONS_COMPLETED 3",
+                "cjber.WalnutRoomMissions_MISSIONS_COMPLETED 6",
+                "cjber.WalnutRoomMissions_MISSIONS_COMPLETED 9",
+            },
+            MissionCatalog.Contracts.Select(c => c.Condition));
         Assert.All(MissionCatalog.Contracts, c => Assert.True(c.Objectives.Count >= 2));
     }
 
@@ -154,6 +161,6 @@ public class QiStandingTests
     {
         ShopOffer offer = ShopLoot.Reserve.First(o => o.RequiredRank == 2);
 
-        Assert.Equal(QiStanding.ByNumber(2).Condition, offer.Condition);
+        Assert.Equal("PLAYER_HAS_MAIL Current cjber.WalnutRoomMissions_Rank_Partner", offer.Condition);
     }
 }

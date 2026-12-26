@@ -5,6 +5,7 @@ using System.Linq;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using StardewValley.Delegates;
 using StardewValley.GameData.Shops;
 using StardewValley.GameData.SpecialOrders;
 
@@ -22,9 +23,18 @@ namespace WalnutRoomMissions
             if (ConfigRules.Normalize(this.config))
                 helper.WriteConfig(this.config);
 
+            GameStateQuery.Register(
+                QiStanding.MissionsCompletedQueryKey,
+                (string[] query, GameStateQueryContext context) =>
+                {
+                    if (!ArgUtility.TryGetInt(query, 1, out int required, out string error, "int missionsRequired"))
+                        return GameStateQuery.Helpers.ErrorResult(query, error);
+                    return QiStanding.CountMissions(Game1.player.team.completedSpecialOrders) >= required;
+                }
+            );
             helper.Events.Content.AssetRequested += this.OnAssetRequested;
             helper.Events.GameLoop.GameLaunched += this.OnGameLaunched;
-            helper.Events.GameLoop.DayEnding += (_, _) => this.UpdateStanding();
+            helper.Events.GameLoop.DayStarted += (_, _) => this.UpdateStanding();
             helper.ConsoleCommands.Add(
                 "walnut_missions",
                 helper.Translation.Get(ModTextKeys.CommandDescription),
@@ -200,7 +210,7 @@ namespace WalnutRoomMissions
             }
         }
 
-        /// <summary>Raise the player's rank to match the missions completed, and have Qi write for each new one.</summary>
+        /// <summary>Raise the player's rank to match the missions completed, and have Qi write for each new one. Runs on DayStarted because overnight shipping is credited after DayEnding.</summary>
         private void UpdateStanding()
         {
             if (!this.config.QiStanding || !Context.IsWorldReady)
@@ -210,7 +220,7 @@ namespace WalnutRoomMissions
             foreach (StandingRank rank in QiStanding.Reached(completed).Where(rank => !Game1.player.mailReceived.Contains(rank.FlagKey)))
             {
                 Game1.player.mailReceived.Add(rank.FlagKey);
-                Game1.player.mailForTomorrow.Add(rank.LetterKey);
+                Game1.player.mailbox.Add(rank.LetterKey);
                 this.Monitor.Log($"Mr. Qi now regards you as {this.Helper.Translation.Get(rank.NameKey)} ({completed} missions completed).", LogLevel.Info);
             }
         }
