@@ -35,7 +35,7 @@ namespace WalnutRoomMissions
         public string OrderId => MissionCatalog.Prefix + this.Key;
 
         /// <summary>The game state query that gates the board offer, empty when any player may be offered it.</summary>
-        public string Condition => this.RequiredRank > 0 ? QiStanding.ByNumber(this.RequiredRank).Condition : "";
+        public string Condition => this.RequiredRank > 0 ? QiStanding.ByNumber(this.RequiredRank).BoardCondition : "";
 
         /// <summary>The <c>Strings/SpecialOrderStrings</c> key for the board title.</summary>
         public string NameKey => $"{this.OrderId}_Name";

@@ -50,7 +50,7 @@ Base Qi Gem rewards are multiplied by `GemRewardMultiplier` (1.5x by default), w
 
 ## Qi's standing
 
-Mr. Qi keeps count of the new missions you finish. Each mission counts once, for the whole farm team, and Qi checks the tally overnight. Reaching a rank brings a letter with a gift the next morning, a contract on the board and reserve stock in his shop:
+Mr. Qi keeps count of the new missions you finish. Each mission counts once, for the whole farm team, and missions that finish overnight in the shipping bin count that same night. Reaching a rank brings a letter with a gift and reserve stock in his shop the next morning, and lets the weekly board offer a contract. A farmhand who joins after the team reached a rank gets theirs on joining:
 
 | Rank | Missions finished | Letter gift | Contract | Reserve stock (Qi Gems) |
 | --- | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ Reward changes apply to new missions the board offers; a mission already on the 
 
 ## Compatibility
 
-- Works in single player and multiplayer. In multiplayer, install it on the host and every player in the session, and keep the same config on each. It uses the game's special order system and has no custom network code. Finished missions count for the whole team, each player earns their own rank letters and reserve stock, and the board offers a contract according to the host's rank.
+- Works in single player and multiplayer. In multiplayer, install it on the host and every player in the session, and keep the same config on each. It uses the game's special order system and has no custom network code. Finished missions count for the whole team, each player earns their own rank letters and reserve stock, and the board offers contracts by the team's tally.
 - The mod changes game data when it loads and adds no world objects. Removing it leaves your saves loadable; the rank flags it sets are plain mail flags the game ignores.
 - Other mods that add Qi missions or change Qi's shop can be installed alongside it. The extra shop offers are skipped when another entry already sells the same item for Qi Gems, and the Qi Gem multiplier applies to every Qi order on the board, including other mods' Qi missions. A mod that replaces the same board or shop entries may conflict.
 
@@ -132,9 +132,9 @@ scripts/gate.sh                  # tests, mod build, dist/walnut-room-missions.z
 SKIP_MOD_BUILD=1 scripts/gate.sh # tests only, no game needed
 ```
 
-The missions are regular `Qi` special orders added to `Data/SpecialOrders`, built from the game's objective types (slay, ship, fish, donate, reach floor, collect). Rewards use the game's Qi Gem and object rewards. Shop loot is added to the `QiGemShop` entry in `Data/Shops`. Each night the mod counts the new missions in the team's completed special orders and sets a mail flag per rank; the contracts' `Condition` and the reserve stock's `Condition` are game state queries on that flag, and the rank letters are added to `Data/Mail`. Mission, rank and letter text lives in `WalnutRoomMissions/i18n/default.json`.
+The missions are regular `Qi` special orders added to `Data/SpecialOrders`, built from the game's objective types (slay, ship, fish, donate, reach floor, collect). Rewards use the game's Qi Gem and object rewards. Shop loot is added to the `QiGemShop` entry in `Data/Shops`. The contracts' `Condition` is a game state query, registered by the mod, that reads the team's completed missions live when the board rolls each week. On `DayStarted`, after overnight shipping has been credited, the mod sets a mail flag per rank reached and adds the rank letter straight to the player's mailbox; the reserve stock's `Condition` is a game state query on that per-player flag, and the rank letters are added to `Data/Mail`. Mission, rank and letter text lives in `WalnutRoomMissions/i18n/default.json`.
 
-`scripts/capture.sh` starts a new game in the real game on Xvfb, builds every mission through the game's own special order code and fails if any title, description or objective line is unresolved, an item ID does not exist or a reward is missing. It also checks that each contract stays closed until its rank is reached, and that finishing three missions and ending the day makes the player a Qi's Regular and posts Qi's letter. It then rewrites `docs/screenshots/`. `python3 scripts/icon.py` redraws `media/icon-400.png` from its pixel grid.
+`scripts/capture.sh` starts a new game in the real game on Xvfb, builds every mission through the game's own special order code and fails if any title, description or objective line is unresolved, an item ID does not exist or a reward is missing. It also checks that each contract stays closed until the team's mission tally reaches 3, 6 or 9, then plays a real Sunday into Monday: it finishes a mission by day, ships two more through the shipping bin, checks the overnight board roll offers the Regular contract (other Qi orders are held back so the roll is predictable) and the Regular letter arrives, takes its gift, finishes three more missions by day and checks that the Partner letter arrives on Tuesday and no gift comes twice. It then rewrites `docs/screenshots/`. `python3 scripts/icon.py` redraws `media/icon-400.png` from its pixel grid.
 
 See [THIRD_PARTY.md](THIRD_PARTY.md) for credits and licences.
 

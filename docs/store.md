@@ -29,7 +29,7 @@ Every Walnut Room mission, Qi's own included, pays 1.5x Qi Gems by default.
 
 ## Qi's standing
 
-Mr. Qi keeps count of the new missions you finish. Each counts once, for the whole farm team, and Qi checks the tally overnight. At 3 missions you are Qi's Regular, at 6 Qi's Partner and at 9 Qi's Insider. Each rank brings a letter with a gift the next morning, a contract on the board and reserve stock in his shop.
+Mr. Qi keeps count of the new missions you finish. Each counts once, for the whole farm team, and Qi checks the tally overnight. At 3 missions you are Qi's Regular, at 6 Qi's Partner and at 9 Qi's Insider. Each rank brings a letter with a gift and reserve stock in his shop the next morning, and lets the weekly board offer a contract.
 
 ![Mr. Qi's letter to a new Qi's Regular with five Mega Bombs enclosed](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-letter.png)
 
@@ -73,7 +73,7 @@ Reward changes apply to new missions the board offers; a mission already on the 
 
 ## Compatibility
 
-Needs Stardew Valley 1.6.15, SMAPI 4.5.2 or later and access to the Walnut Room (100 Golden Walnuts found). Works in single player and multiplayer: install it on the host and every player, with the same config. Finished missions count for the whole team, each player earns their own letters and reserve stock, and the board offers a contract according to the host's rank. The mod adds no world objects, and removing it leaves your saves loadable.
+Needs Stardew Valley 1.6.15, SMAPI 4.5.2 or later and access to the Walnut Room (100 Golden Walnuts found). Works in single player and multiplayer: install it on the host and every player, with the same config. Finished missions count for the whole team, each player earns their own letters and reserve stock, and the board offers contracts by the team's tally. The mod adds no world objects, and removing it leaves your saves loadable.
 
 Other mods that add Qi missions or change Qi's shop can be installed alongside it. The extra shop offers are skipped when another entry already sells the same item for Qi Gems, and the Qi Gem multiplier applies to every Qi order on the board, including other mods' Qi missions.
 

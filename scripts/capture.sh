@@ -89,7 +89,7 @@ sleep 2
 xdotool mousemove 400 2 2>/dev/null || true
 sleep 1
 
-for _ in $(seq 1 240); do
+for _ in $(seq 1 600); do
   if grep -q "capture complete" "$LOG" 2>/dev/null; then break; fi
   if ! kill -0 "$pid" 2>/dev/null; then break; fi
   sleep 1

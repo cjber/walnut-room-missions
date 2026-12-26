@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "ee4a31d59a0d7dae41fcd23917a58b2c5de9df9554421bd27739fb0348fcc738",
-  "digest_scheme": 3,
-  "source_commit": "4d1e7057b109bc7aa4b6d9508f2cfef60a8656fc",
+  "input_digest": "ace4a3bc23add7ab78dfe277d5c4b44a535f4985002bbf639a48a1eb0afd7682",
+  "digest_scheme": 4,
+  "source_commit": "1b007cc89d660002ab67b6bb2c1b733ee7d4b5e4",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-23T09:06:36Z"
+    "finished_at": "2026-12-26T17:15:32Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-23T09:06:51Z",
+    "reviewer": "model:claude-opus-5-6",
+    "reviewed_at": "2026-12-26T17:15:53Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Gallery covers room, board, contracts, letter, shop; Collector contract text change is shown in the PR captures."
+      "note": "Gallery covers room, board, contracts, letter, shop and reserve stock; the Monday timing fix is shown in the PR captures."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/qi-board.png",
       "kind": "capture",
-      "sha256": "d298388ab138f80031430e121fde3db380c8c2c5123db6a78c6f96ef246ee8e0",
+      "sha256": "69554e5d13d67a1f94cd0732c18e0daee6931127c9032275615ea8fca62b5dc8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "two missions, 14 and 7 days, text readable"
+      "note": "Dragon's Hoard and Serpent Hunt, 14 and 7 days, text readable"
     },
     {
       "path": "docs/screenshots/qi-contracts.png",
       "kind": "capture",
-      "sha256": "24ae63dcc07a7db2d47aca35f9effcd1fe83baf7bc1f925babda05e1d4c819ea",
+      "sha256": "63633945afcdb34df48ba79227897264f7b95c6e2f5d1f12a5c9265e5fb6280f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Slayer and Grower contracts, 14 days, text readable"
+      "note": "Slayer's and Grower's contracts, 14 days, text readable"
     },
     {
       "path": "docs/screenshots/qi-letter.png",
       "kind": "capture",
-      "sha256": "f56a2458445fd2459f341cf12764d2d77ab4f21d362e964fa52060b80a64d273",
+      "sha256": "ed43aac8f6e9fa226c3246f30c668be07180502b03d098cf6b54aa2d832a6071",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "rank letter readable, attachment shown"
+      "note": "Regular letter readable, five Mega Bombs enclosed"
     },
     {
       "path": "docs/screenshots/qi-reserve.png",
       "kind": "capture",
-      "sha256": "777efb26b2f4eaffcbeb295ca99c05c3fc921571a7b7245919ea5e0ef070811d",
+      "sha256": "586abfbf6de7f4532eb24203c8a42d24a87fb021e304cc336fa4f7c2186f2641",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/qi-room.png",
       "kind": "capture",
-      "sha256": "262ad9ebc525b45013858e7846b4ceff426fe4473de06c1cd1e4b63ebfbb0dcd",
+      "sha256": "9f81a930e3778480c0cbef6f5bde6948eda95818de70282591efc3a28b89aa13",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Walnut Room at the board"
+      "note": "farmer at the board in the Walnut Room, nothing covered"
     },
     {
       "path": "docs/screenshots/qi-shop.png",
       "kind": "capture",
-      "sha256": "1a04321fa99cd9af5f1aac69c510eb2510e3df1993c2e5e03816150763b1ef0f",
+      "sha256": "10a94cee687ba786080ad47931a0fe0b5708cfd65589399b6b1cbb6a395cedc8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",

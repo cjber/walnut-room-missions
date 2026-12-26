@@ -10,7 +10,7 @@ namespace WalnutRoomMissions
     /// <param name="Gift">Item Qi encloses with the rank letter.</param>
     public sealed record StandingRank(int Number, string Key, int MissionsRequired, RewardItem Gift)
     {
-        /// <summary>The mail flag set on the player once the rank is reached; contracts and shop loot test it.</summary>
+        /// <summary>The mail flag set on the player once the rank is reached; rank letters and the shop's reserve stock test it.</summary>
         public string FlagKey => $"{MissionCatalog.Prefix}Rank_{this.Key}";
 
         /// <summary>The <c>Data/Mail</c> key of the letter Qi sends on reaching the rank.</summary>
@@ -22,8 +22,11 @@ namespace WalnutRoomMissions
         /// <summary>The i18n key of the letter body.</summary>
         public string LetterTextKey => $"rank.{this.Key}.letter";
 
-        /// <summary>The game state query that is true once the player reached this rank.</summary>
+        /// <summary>The game state query that is true once the player reached this rank, for per-player offers like the shop's reserve stock.</summary>
         public string Condition => $"PLAYER_HAS_MAIL Current {this.FlagKey}";
+
+        /// <summary>The game state query that opens the rank's contract on the board, reading the team's completed missions live.</summary>
+        public string BoardCondition => $"{QiStanding.MissionsCompletedQueryKey} {this.MissionsRequired}";
 
         /// <summary>The full <c>Data/Mail</c> value: body, the enclosed gift and the title.</summary>
         public string MailText(string body, string title) =>
@@ -44,6 +47,8 @@ namespace WalnutRoomMissions
     /// <summary>The standing ladder and the rules that place a player on it.</summary>
     public static class QiStanding
     {
+        public const string MissionsCompletedQueryKey = MissionCatalog.Prefix + "MISSIONS_COMPLETED";
+
         public static readonly IReadOnlyList<StandingRank> Ranks = new[]
         {
             new StandingRank(1, "Regular", 3, new RewardItem("288", 5)),
