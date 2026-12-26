@@ -9,6 +9,7 @@ using StardewValley;
 using StardewValley.GameData.SpecialOrders;
 using StardewValley.Internal;
 using StardewValley.Inventories;
+using StardewValley.Locations;
 using StardewValley.Menus;
 using StardewValley.SpecialOrders;
 using StardewValley.SpecialOrders.Objectives;
@@ -34,6 +35,7 @@ public sealed class CaptureMod : Mod
     private static readonly string[] SundayMissions = { "DragonHoard", "IslandOrchard", "IslandFeast" };
     private static readonly string[] MondayMissions = { "SerpentHunt", "GoldenClutch", "VolcanicPurge" };
     private const int ExpectedMissions = 15;
+    private const string MegaBombId = "(O)288";
 
     private readonly string? outputDir = Environment.GetEnvironmentVariable("WR_CAPTURE_OUT");
 
@@ -45,6 +47,7 @@ public sealed class CaptureMod : Mod
     private int attempts;
     private bool endOfNightSeen;
     private bool deterministicRoll;
+    private List<string> overnightOffers = new();
     private DateTime titleSeenAt;
     private bool worldRequested;
     private bool worldReady;
@@ -188,7 +191,7 @@ public sealed class CaptureMod : Mod
                 this.OpenRegularLetter();
                 break;
             case 124:
-                this.CloseRegularLetterAndStartMondayMissions();
+                this.TakeRegularGiftAndStartMondayMissions();
                 break;
             case 125:
                 this.FinishMondayMissions();
@@ -279,36 +282,21 @@ public sealed class CaptureMod : Mod
         }
     }
 
-    /// <summary>The gate a rank puts on contracts: closed with no missions completed, then open at 3, 6 and 9 non-contract missions.</summary>
+    /// <summary>The gate a rank puts on contracts: closed with no missions completed, then open at 3, 6 and 9 non-contract missions, checked at every tally.</summary>
     private void VerifyGating()
     {
         var problems = new List<string>();
-        foreach (string key in ContractKeys)
+        for (int completed = 0; completed <= MissionKeys.Length; completed++)
         {
-            SpecialOrderData order = DataLoader.SpecialOrders(Game1.content)[Prefix + key];
-            if (string.IsNullOrEmpty(order.Condition))
-            {
-                problems.Add($"{key} has no rank condition");
-                continue;
-            }
-            if (GameStateQuery.CheckConditions(order.Condition))
-                problems.Add($"{key} is open before any mission is completed");
-        }
-
-        for (int rank = 0; rank < RankKeys.Length; rank++)
-        {
-            foreach (string missionKey in MissionKeys.Skip(rank * 3).Take(3))
-                Game1.player.team.completedSpecialOrders.Add(Prefix + missionKey);
+            if (completed > 0)
+                Game1.player.team.completedSpecialOrders.Add(Prefix + MissionKeys[completed - 1]);
 
             for (int contract = 0; contract < ContractKeys.Length; contract++)
             {
-                SpecialOrderData order = DataLoader.SpecialOrders(Game1.content)[Prefix + ContractKeys[contract]];
-                if (string.IsNullOrEmpty(order.Condition))
-                    continue;
-                bool open = GameStateQuery.CheckConditions(order.Condition);
-                bool expected = contract <= rank;
-                if (open != expected)
-                    problems.Add($"{ContractKeys[contract]} is {(open ? "open" : "closed")} with {(rank + 1) * 3} missions completed");
+                string? condition = DataLoader.SpecialOrders(Game1.content)[Prefix + ContractKeys[contract]].Condition;
+                bool open = GameStateQuery.CheckConditions(condition);
+                if (open != completed >= (contract + 1) * 3)
+                    problems.Add($"{ContractKeys[contract]} is {(open ? "open" : "closed")} with {completed} missions completed");
             }
         }
 
@@ -321,6 +309,8 @@ public sealed class CaptureMod : Mod
     {
         Game1.dayOfMonth = 7;
         Game1.stats.DaysPlayed = 7;
+        // The shipped goods earn enough to start Demetrius's farm cave event on the way to the mailbox.
+        Game1.player.eventsSeen.Add("65");
         this.AcceptMissions(SundayMissions, 10);
     }
 
@@ -372,7 +362,12 @@ public sealed class CaptureMod : Mod
 
     private void StartMondayView()
     {
+        // Opening the board rolls it when it is empty, so record what the night itself put there.
+        this.overnightOffers = Game1.player.team.availableSpecialOrders.Select(order => order.questKey.Value).ToList();
+        // The new farm's own mail would hide whether Qi wrote.
+        Game1.player.mailbox.RemoveWhere(id => !id.StartsWith(Prefix));
         this.PrepareCaptureWindow();
+        this.SetUiScale(1f);
         Microsoft.Xna.Framework.Point mailbox = Game1.player.getMailboxPosition();
         Game1.warpFarmer("Farm", mailbox.X, mailbox.Y + 1, 0);
         this.attempts = 0;
@@ -414,7 +409,6 @@ public sealed class CaptureMod : Mod
         this.VerifyMonday();
         this.deterministicRoll = false;
         this.Helper.GameContent.InvalidateCache("Data/SpecialOrders");
-        this.attempts = 0;
         this.step = 123;
         this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
     }
@@ -434,11 +428,11 @@ public sealed class CaptureMod : Mod
         int regularCount = Game1.player.mailbox.Count(id => id == Prefix + "Letter_Regular");
         if (regularCount != 1)
             problems.Add($"expected Letter_Regular once in the mailbox, found {regularCount}");
-        if (!Game1.player.team.availableSpecialOrders.Any(order => order.questKey.Value == Prefix + "SlayerContract"))
+        if (!this.overnightOffers.Contains(Prefix + "SlayerContract"))
             problems.Add("SlayerContract is not on the Qi board");
         foreach (string key in ContractKeys.Skip(1))
         {
-            if (Game1.player.team.availableSpecialOrders.Any(order => order.questKey.Value == Prefix + key))
+            if (this.overnightOffers.Contains(Prefix + key))
                 problems.Add($"{key} is on the Qi board");
         }
         if (Game1.player.mailReceived.Contains(Prefix + "Rank_Partner"))
@@ -455,37 +449,33 @@ public sealed class CaptureMod : Mod
 
     private void OpenRegularLetter()
     {
-        string letter = Prefix + "Letter_Regular";
-        if (Game1.player.mailReceived.Contains(letter))
-        {
-            this.step = 124;
-            this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
-            return;
-        }
-        if (++this.attempts > 20)
-            throw new InvalidOperationException($"the Regular letter did not open (mailbox={string.Join(", ", Game1.player.mailbox)})");
-        if (Game1.activeClickableMenu is not null)
-            this.CloseMenu();
-        if (Game1.player.mailbox.Count == 0)
-            throw new InvalidOperationException("the mailbox ran out before Letter_Regular appeared");
         Game1.currentLocation.mailbox();
-        this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
+        this.step = 124;
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
     }
 
-    private void CloseRegularLetterAndStartMondayMissions()
+    private void TakeRegularGiftAndStartMondayMissions()
     {
-        this.CloseMenu();
-        if (Game1.player.mailbox.Contains(Prefix + "Letter_Regular"))
-            throw new InvalidOperationException("Letter_Regular is still in the mailbox after opening it");
-        this.Monitor.Log($"Regular letter opened: {Game1.player.mailbox.Count} letters remain in the mailbox", LogLevel.Info);
+        if (Game1.activeClickableMenu is not LetterViewerMenu letter || letter.mailTitle != Prefix + "Letter_Regular")
+            throw new InvalidOperationException($"the mailbox did not open the Regular letter (menu={Game1.activeClickableMenu?.GetType().Name ?? "none"})");
+        this.TakeScreenshot("proof-monday-letter");
+        Microsoft.Xna.Framework.Point gift = letter.itemsToGrab.Single().bounds.Center;
+        letter.receiveLeftClick(gift.X, gift.Y);
+        letter.exitThisMenu();
+        int bombs = Game1.player.Items.CountId(MegaBombId);
+        if (bombs != 5)
+            throw new InvalidOperationException($"expected 5 Mega Bombs from the Regular letter, found {bombs}");
+        this.Monitor.Log("Regular gift check passed: 5 Mega Bombs taken from the letter", LogLevel.Info);
         this.AcceptMissions(MondayMissions, 20);
-        this.attempts = 0;
+        Game1.warpFarmer("FarmHouse", 3, 11, 0);
         this.step = 125;
-        this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
     }
 
     private void FinishMondayMissions()
     {
+        if (Game1.currentLocation is not FarmHouse home)
+            throw new InvalidOperationException($"the farmer is not home (location={Game1.currentLocation?.NameOrUniqueName})");
         foreach (string key in MondayMissions)
             FinishOrder(RequireOrder(Prefix + key));
         foreach (string key in MondayMissions)
@@ -493,8 +483,13 @@ public sealed class CaptureMod : Mod
             if (!Game1.player.team.completedSpecialOrders.Contains(Prefix + key))
                 throw new InvalidOperationException($"{key} did not complete before sleeping");
         }
+        if (Game1.player.mailReceived.Contains(Prefix + "Rank_Partner") || Game1.player.mailbox.Contains(Prefix + "Letter_Partner"))
+            throw new InvalidOperationException("the Partner rank arrived the same day, before sleeping");
         this.endOfNightSeen = false;
         this.attempts = 0;
+        // The game only starts the night for a farmer in bed.
+        Game1.player.setTileLocation(home.GetPlayerBedSpot().ToVector2());
+        Game1.player.isInBed.Value = true;
         Game1.NewDay(0f);
         this.step = 130;
         this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(250);
@@ -508,6 +503,10 @@ public sealed class CaptureMod : Mod
             problems.Add($"expected Letter_Partner once in the mailbox, found {partnerCount}");
         if (Game1.player.mailbox.Contains(Prefix + "Letter_Regular"))
             problems.Add("Letter_Regular is still in the mailbox");
+        // 5 from the Regular letter and 10 from Serpent Hunt; a second gift would add 5.
+        int bombs = Game1.player.Items.CountId(MegaBombId);
+        if (bombs != 15)
+            problems.Add($"expected 15 Mega Bombs, found {bombs}");
         if (Game1.player.mailForTomorrow.Contains(Prefix + "Letter_Regular"))
             problems.Add("Letter_Regular is still in mailForTomorrow");
         if (!Game1.player.mailReceived.Contains(Prefix + "Rank_Partner"))

@@ -29,7 +29,7 @@ Every Walnut Room mission, Qi's own included, pays 1.5x Qi Gems by default.
 
 ## Qi's standing
 
-Mr. Qi keeps count of the new missions you finish. Each counts once, for the whole farm team, and Qi checks the tally overnight. At 3 missions you are Qi's Regular, at 6 Qi's Partner and at 9 Qi's Insider. Each rank brings a letter with a gift the next morning, a contract on the board and reserve stock in his shop.
+Mr. Qi keeps count of the new missions you finish. Each counts once, for the whole farm team, and Qi checks the tally overnight. At 3 missions you are Qi's Regular, at 6 Qi's Partner and at 9 Qi's Insider. Each rank brings a letter with a gift and reserve stock in his shop the next morning, and lets the weekly board offer a contract.
 
 ![Mr. Qi's letter to a new Qi's Regular with five Mega Bombs enclosed](https://raw.githubusercontent.com/cjber/walnut-room-missions/main/docs/screenshots/qi-letter.png)
 
