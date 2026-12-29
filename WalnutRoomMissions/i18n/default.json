@@ -103,5 +103,21 @@
   "command.walnut_missions.standing.none": "none yet",
   "command.walnut_missions.standing.pending": "{{rank}} pending overnight",
   "command.walnut_missions.standing.next": "{{count}} more for {{rank}}",
-  "command.walnut_missions.standing.top": "the top rank"
+  "command.walnut_missions.standing.top": "the top rank",
+
+  "command.walnut_missions.promoted": "Mr. Qi now regards you as {{rank}} ({{count}} missions completed).",
+  "command.walnut_missions.status": "Qi Gem reward multiplier: {{multiplier}}x. Missions added: {{missions}}. Item rewards: {{rewards}}. Qi's standing: {{standing}}. Shop loot: {{loot}}.",
+  "command.walnut_missions.mission": "  {{name}}: {{gems}} Qi Gems{{item}} ({{duration}}){{requirement}}",
+  "command.walnut_missions.requires": ", needs {{rank}} standing",
+  "command.walnut_missions.board": "On Qi's board now: {{missions}}.",
+  "command.walnut_missions.empty": "nothing",
+  "command.walnut_missions.Week": "Week",
+  "command.walnut_missions.TwoWeeks": "TwoWeeks",
+  "command.walnut_missions.Month": "Month",
+  "command.walnut_missions.True": "True",
+  "command.walnut_missions.False": "False",
+  "command.walnut_missions.missing_reward": "Item reward '(O){{item}}' for mission {{mission}} does not exist; it gives Qi Gems only.",
+  "command.walnut_missions.missing_gift": "Gift '(O){{item}}' for rank {{rank}} does not exist; its letter has no gift.",
+  "command.walnut_missions.missing_shop": "Shop '{{shop}}' does not exist; no loot was added.",
+  "command.walnut_missions.missing_shop_item": "Shop item '{{item}}' does not exist; skipped."
 }

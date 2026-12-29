@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Machine translations for French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish.
+
 ### Fixed
 
 - A mission finished by overnight shipping now counts towards Qi's standing that same night, so the rank letter arrives in the morning and that week's board can already offer the rank's contract.

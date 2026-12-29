@@ -117,6 +117,10 @@ If [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) 
 
 Reward changes apply to new missions the board offers; a mission already on the board or accepted keeps the reward it was offered with. Shop loot changes apply the next time you open Qi's shop.
 
+## Languages
+
+The mod is available in English, French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 - Works in single player and multiplayer. In multiplayer, install it on the host and every player in the session, and keep the same config on each. It uses the game's special order system and has no custom network code. Finished missions count for the whole team, each player earns their own rank letters and reserve stock, and the board offers contracts by the team's tally.
