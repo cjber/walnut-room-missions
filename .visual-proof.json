@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "ace4a3bc23add7ab78dfe277d5c4b44a535f4985002bbf639a48a1eb0afd7682",
+  "input_digest": "49dc72e0acb33038253486c02821c7ae32b9b491e661f7194248c19781cf7b35",
   "digest_scheme": 4,
-  "source_commit": "1b007cc89d660002ab67b6bb2c1b733ee7d4b5e4",
+  "source_commit": "519ecb7423594f6603306ab28cc0eda6e5f8ed36",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-26T17:15:32Z"
+    "finished_at": "2026-12-29T18:57:08Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-6",
-    "reviewed_at": "2026-12-26T17:15:53Z",
+    "reviewed_at": "2026-12-29T20:08:02Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Gallery covers room, board, contracts, letter, shop and reserve stock; the Monday timing fix is shown in the PR captures."
+      "note": "Room, board, contracts, letter, shop and reserve stock are each shown; German, Russian and Japanese text was checked in separate captures."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/qi-board.png",
       "kind": "capture",
-      "sha256": "69554e5d13d67a1f94cd0732c18e0daee6931127c9032275615ea8fca62b5dc8",
+      "sha256": "c620ace5e24e0d1d0a2862fcd8dc46c7394247e833f280d6f56ab068dff7b55d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Dragon's Hoard and Serpent Hunt, 14 and 7 days, text readable"
+      "note": "Dragon's Hoard and Serpent Hunt, 14 and 7 days, all text inside the panel"
     },
     {
       "path": "docs/screenshots/qi-contracts.png",
       "kind": "capture",
-      "sha256": "63633945afcdb34df48ba79227897264f7b95c6e2f5d1f12a5c9265e5fb6280f",
+      "sha256": "24ae63dcc07a7db2d47aca35f9effcd1fe83baf7bc1f925babda05e1d4c819ea",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/qi-letter.png",
       "kind": "capture",
-      "sha256": "ed43aac8f6e9fa226c3246f30c668be07180502b03d098cf6b54aa2d832a6071",
+      "sha256": "f56a2458445fd2459f341cf12764d2d77ab4f21d362e964fa52060b80a64d273",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Regular letter readable, five Mega Bombs enclosed"
+      "note": "Rank letter naming the farmer, with five Mega Bombs enclosed"
     },
     {
       "path": "docs/screenshots/qi-reserve.png",
       "kind": "capture",
-      "sha256": "586abfbf6de7f4532eb24203c8a42d24a87fb021e304cc336fa4f7c2186f2641",
+      "sha256": "145caf4496868678fc51bdc939cdb91bdc69a1cf3ef37843e97bbb3687f006cf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "reserve stock and prices readable"
+      "note": "Reserve stock and gem prices, names and prices readable"
     },
     {
       "path": "docs/screenshots/qi-room.png",
       "kind": "capture",
-      "sha256": "9f81a930e3778480c0cbef6f5bde6948eda95818de70282591efc3a28b89aa13",
+      "sha256": "130a4ce4329f5c8287fdf3deac7c612f022d794f389750a250f117dc7a33a6d9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "farmer at the board in the Walnut Room, nothing covered"
+      "note": "Player at Qi's board with its new-mission marker lit, Qi at his desk"
     },
     {
       "path": "docs/screenshots/qi-shop.png",
       "kind": "capture",
-      "sha256": "10a94cee687ba786080ad47931a0fe0b5708cfd65589399b6b1cbb6a395cedc8",
+      "sha256": "249917086ead3061e1b48ed44b841be970d6dd7e12a453254ad9020bbc8b9377",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,7 +112,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "shop stock and prices readable"
+      "note": "Qi's shop with the added stock and gem prices"
     },
     {
       "path": "media/icon-400.png",
@@ -121,7 +121,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "icon unchanged"
+      "note": "A Qi Gem in pixel art, clear at thumbnail size"
     }
   ]
 }
