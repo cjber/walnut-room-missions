@@ -168,7 +168,7 @@ namespace WalnutRoomMissions
                     });
                 }
                 else
-                    this.Monitor.LogOnce($"Item reward '(O){mission.Item.ItemId}' for mission {mission.Key} does not exist; it gives Qi Gems only.", LogLevel.Warn);
+                    this.Monitor.LogOnce(this.Helper.Translation.Get(ModTextKeys.RewardMissing, new { item = mission.Item.ItemId, mission = mission.Key }), LogLevel.Warn);
             }
 
             return new SpecialOrderData
@@ -204,7 +204,7 @@ namespace WalnutRoomMissions
             foreach (StandingRank rank in QiStanding.Ranks)
             {
                 if (!ItemRegistry.Exists("(O)" + rank.Gift.ItemId))
-                    this.Monitor.LogOnce($"Gift '(O){rank.Gift.ItemId}' for rank {rank.Key} does not exist; its letter has no gift.", LogLevel.Warn);
+                    this.Monitor.LogOnce(this.Helper.Translation.Get(ModTextKeys.GiftMissing, new { item = rank.Gift.ItemId, rank = rank.Key }), LogLevel.Warn);
                 else
                     mail[rank.LetterKey] = rank.MailText(this.Helper.Translation.Get(rank.LetterTextKey), this.Helper.Translation.Get(rank.NameKey));
             }
@@ -221,7 +221,7 @@ namespace WalnutRoomMissions
             {
                 Game1.player.mailReceived.Add(rank.FlagKey);
                 Game1.player.mailbox.Add(rank.LetterKey);
-                this.Monitor.Log($"Mr. Qi now regards you as {this.Helper.Translation.Get(rank.NameKey)} ({completed} missions completed).", LogLevel.Info);
+                this.Monitor.Log(this.Helper.Translation.Get(ModTextKeys.CommandPromoted, new { rank = this.Helper.Translation.Get(rank.NameKey), count = completed }), LogLevel.Info);
             }
         }
 
@@ -229,7 +229,7 @@ namespace WalnutRoomMissions
         {
             if (!shops.TryGetValue(ShopLoot.ShopId, out ShopData? shop))
             {
-                this.Monitor.Log($"Shop '{ShopLoot.ShopId}' does not exist; no loot was added.", LogLevel.Warn);
+                this.Monitor.Log(this.Helper.Translation.Get(ModTextKeys.ShopMissing, new { shop = ShopLoot.ShopId }), LogLevel.Warn);
                 return;
             }
 
@@ -246,7 +246,7 @@ namespace WalnutRoomMissions
             {
                 if (!ItemRegistry.Exists(offer.ItemId))
                 {
-                    this.Monitor.LogOnce($"Shop item '{offer.ItemId}' does not exist; skipped.", LogLevel.Warn);
+                    this.Monitor.LogOnce(this.Helper.Translation.Get(ModTextKeys.ShopItemMissing, new { item = offer.ItemId }), LogLevel.Warn);
                     continue;
                 }
 
@@ -338,13 +338,32 @@ namespace WalnutRoomMissions
 
         private void LogStatus()
         {
-            this.Monitor.Log($"Qi Gem reward multiplier: {this.Multiplier}x. Missions added: {this.config.AddMissions}. Item rewards: {this.config.ItemRewards}. Qi's standing: {this.config.QiStanding}. Shop loot: {this.config.AddShopLoot}.", LogLevel.Info);
+            var text = this.Helper.Translation;
+            string Enabled(bool value) => text.Get(value ? ModTextKeys.CommandTrue : ModTextKeys.CommandFalse);
+            this.Monitor.Log(text.Get(ModTextKeys.CommandStatus, new
+            {
+                multiplier = this.Multiplier,
+                missions = Enabled(this.config.AddMissions),
+                rewards = Enabled(this.config.ItemRewards),
+                standing = Enabled(this.config.QiStanding),
+                loot = Enabled(this.config.AddShopLoot),
+            }), LogLevel.Info);
             if (this.config.AddMissions)
             {
                 foreach (MissionDef mission in this.ActiveMissions)
                 {
                     string item = this.config.ItemRewards ? $" + {mission.Item.Amount}x {ItemRegistry.GetDataOrErrorItem("(O)" + mission.Item.ItemId).DisplayName}" : "";
-                    this.Monitor.Log($"  {this.Helper.Translation.Get(mission.NameKey)}: {RewardRules.ScaleGems(mission.Gems, this.Multiplier)} Qi Gems{item} ({mission.Duration}){(mission.RequiredRank > 0 ? $", needs {this.Helper.Translation.Get(QiStanding.ByNumber(mission.RequiredRank).NameKey)} standing" : "")}", LogLevel.Info);
+                    string requirement = mission.RequiredRank > 0
+                        ? text.Get(ModTextKeys.CommandRequires, new { rank = text.Get(QiStanding.ByNumber(mission.RequiredRank).NameKey) })
+                        : "";
+                    this.Monitor.Log(text.Get(ModTextKeys.CommandMission, new
+                    {
+                        name = text.Get(mission.NameKey),
+                        gems = RewardRules.ScaleGems(mission.Gems, this.Multiplier),
+                        item,
+                        duration = text.Get("command.walnut_missions." + mission.Duration),
+                        requirement,
+                    }), LogLevel.Info);
                 }
             }
 
@@ -354,7 +373,10 @@ namespace WalnutRoomMissions
             if (!Context.IsWorldReady)
                 return;
             var offered = Game1.player.team.availableSpecialOrders.Where(order => RewardRules.IsQiOrder(order.orderType.Value)).Select(order => order.GetName()).ToList();
-            this.Monitor.Log($"On Qi's board now: {(offered.Count > 0 ? string.Join(", ", offered) : "nothing")}.", LogLevel.Info);
+            this.Monitor.Log(text.Get(ModTextKeys.CommandBoard, new
+            {
+                missions = offered.Count > 0 ? string.Join(", ", offered) : text.Get(ModTextKeys.CommandEmpty).ToString(),
+            }), LogLevel.Info);
         }
     }
 }

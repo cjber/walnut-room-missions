@@ -71,6 +71,10 @@ If Generic Mod Config Menu is installed, the five options appear in its menu and
 
 Reward changes apply to new missions the board offers; a mission already on the board or accepted keeps the reward it was offered with. Run `walnut_missions` in the SMAPI console to see the missions, your rank and what is on the board, and `walnut_missions reload` to reload `config.json`.
 
+## Languages
+
+The mod is available in English, French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Needs Stardew Valley 1.6.15, SMAPI 4.5.2 or later and access to the Walnut Room (100 Golden Walnuts found). Works in single player and multiplayer: install it on the host and every player, with the same config. Finished missions count for the whole team, each player earns their own letters and reserve stock, and the board offers contracts by the team's tally. The mod adds no world objects, and removing it leaves your saves loadable.
