@@ -89,7 +89,7 @@
   "command.walnut_missions.standing.top": "высший ранг",
   "command.walnut_missions.promoted": "Мистер Ки присвоил вам ранг «{{rank}}» (выполнено заданий: {{count}}).",
   "command.walnut_missions.status": "Множитель самоцветов Ки: {{multiplier}}x. Добавить задания: {{missions}}. Награда предметами: {{rewards}}. Репутация у Ки: {{standing}}. Товары магазина: {{loot}}.",
-  "command.walnut_missions.mission": "  {{name}}: {{gems}} Самоцвет Ки{{item}} ({{duration}}){{requirement}}",
+  "command.walnut_missions.mission": "  {{name}} (самоцветы Ки: {{gems}}){{item}} ({{duration}}){{requirement}}",
   "command.walnut_missions.requires": ", нужен ранг «{{rank}}»",
   "command.walnut_missions.board": "Сейчас на доске Ки: {{missions}}.",
   "command.walnut_missions.empty": "ничего",

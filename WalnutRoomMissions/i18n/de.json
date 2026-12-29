@@ -89,7 +89,7 @@
   "command.walnut_missions.standing.top": "höchster Rang",
   "command.walnut_missions.promoted": "Mr. Qi sieht dich jetzt als {{rank}} ({{count}} Missionen erfüllt).",
   "command.walnut_missions.status": "Multiplikator für Qi-Edelsteine: {{multiplier}}x. Missionen hinzufügen: {{missions}}. Gegenstandsbelohnungen: {{rewards}}. Rang bei Qi: {{standing}}. Ladenangebot: {{loot}}.",
-  "command.walnut_missions.mission": "  {{name}}: {{gems}} Qi-Edelstein{{item}} ({{duration}}){{requirement}}",
+  "command.walnut_missions.mission": "  {{name}} (Qi-Edelsteine: {{gems}}){{item}} ({{duration}}){{requirement}}",
   "command.walnut_missions.requires": ", benötigter Rang: {{rank}}",
   "command.walnut_missions.board": "Jetzt an Qis Brett: {{missions}}.",
   "command.walnut_missions.empty": "nichts",
